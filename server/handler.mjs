@@ -3,6 +3,7 @@
 const DAY = 864e5, MAX_BLOB = 260000, MAX_LINKS = 20, MAX_PUTS = 150;
 const isHex = (s, n) => typeof s === 'string' && s.length === n && /^[0-9a-f]+$/.test(s);
 const hash = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('steady:' + s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const plain = s => String(s || '').slice(0, 64).replace(/[^0-9a-z]/gi, '').toUpperCase();
 const no = (status, error) => ({ status, body: { ok: false, error } }), yes = body => ({ status: 200, body: { ok: true, ...body } });
 
 /* store: get(key) -> {v, tag} | null, set(key, v, tag|null) -> false when someone else changed it first, del(key), list() -> keys */
@@ -14,7 +15,7 @@ export async function handle(text, store, env = {}, now = Date.now()) {
 
   if (q.op === 'create') {
     if (!isHex(q.read, 64) || !isHex(q.join, 20)) return no(400, 'bad');
-    if (env.SETUP_CODE && q.setup !== env.SETUP_CODE) return no(403, 'setup');
+    if (!env.SETUP_CODE || plain(q.setup) !== plain(env.SETUP_CODE)) return no(403, 'setup');   // only the owner can open a link, and none can be opened before a code is set
     if (r) return no(409, 'taken');
     const keys = await store.list();
     if (keys.length >= MAX_LINKS) {                                 // clear links that nobody finished or that went quiet

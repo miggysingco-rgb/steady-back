@@ -9,3 +9,4 @@ Short guided back and core sessions that work with no internet. Plain files, no 
 To release a change: edit, then raise the version in both `app/config.js` and `app/sw.js`. Entries live in each phone's own storage and no release touches them.
 
 A guide, not a diagnosis. Sources are in the app under More, then The plan and its sources.
+- The service takes `APP_ORIGIN` (the address of the app) and `SETUP_CODE` (only someone who has it can open a link) from its host, never from this repository.

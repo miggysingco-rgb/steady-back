@@ -1,1 +1,1 @@
-{"name":"steady-sync","private":true,"type":"module","dependencies":{"@netlify/blobs":"^10"}}
+{"name":"steady-sync","private":true,"type":"module","dependencies":{"@netlify/blobs":"10.7.13"}}
