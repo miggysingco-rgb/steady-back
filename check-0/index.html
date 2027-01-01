@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Service check</title>
+<input id="s" placeholder="code" autocomplete="off"> <button id="a">Rules</button> <button id="b">Stored record</button> <button id="c">Burst</button> <button id="d">Delete test records</button> <button id="e">Forget local</button><pre id="o"></pre>
+<script>
+const U='https://steady-sync-7q4m.netlify.app/sync',o=document.getElementById('o'),say=t=>o.textContent+=t+'\n',h=(n)=>[...crypto.getRandomValues(new Uint8Array(n/2))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const go=async(b,raw)=>{try{const r=await fetch(U,{method:'POST',headers:{'content-type':'text/plain'},body:raw||JSON.stringify(b),credentials:'omit'});return r.status+' '+(await r.text()).slice(0,110)}catch(e){return 'blocked '+e.message}};
+const clear=()=>o.textContent='';
+a.onclick=async()=>{clear();const setup=s.value,id=h(32),R=h(64),T=h(64),J=h(20),L=(n,b,raw)=>go(b,raw).then(r=>say(n+': '+r));
+await L('create without code',{op:'create',id,read:R,join:J});await L('create wrong code',{op:'create',id,read:R,join:J,setup:'nope'});await L('create',{op:'create',id,read:R,join:J,setup});
+await L('join wrong secret',{op:'claim',id,join:h(20),token:T});
+say('two joins at once: '+(await Promise.all([go({op:'claim',id,join:J,token:T}),go({op:'claim',id,join:J,token:h(64)})])).join(' | '));
+const W=(await go({op:'put',id,token:T,seq:1,blob:'AAAA'}));say('put by first: '+W);
+await L('read as stranger',{op:'get',id,token:h(64)});await L('read as writer',{op:'get',id,token:T});await L('old copy',{op:'put',id,token:T,seq:1,blob:'BB'});
+await L('too big',null,'{"op":"put","id":"'+id+'","token":"'+T+'","seq":9,"blob":"'+'A'.repeat(270000)+'"}');await L('unknown id',{op:'get',id:h(32),token:R});
+await L('read as owner',{op:'get',id,token:R});await L('wipe by stranger',{op:'wipe',id,token:h(64)});await L('close',{op:'close',id,token:R});await L('after close',{op:'get',id,token:R});
+try{const r=await fetch(U);say('plain visit: '+r.status+' '+(await r.text()).slice(0,60))}catch(e){say('plain visit: blocked '+e.message)}say('done')};
+b.onclick=async()=>{clear();const f=(JSON.parse(localStorage.getItem('check2:data')||'{}')).follow;if(!f||!f.id)return say('no link');const r=await fetch(U,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({op:'get',id:f.id,token:f.read})}),j=await r.json();say(r.status+' state '+j.state+', seq '+j.seq+', blob '+(j.blob?j.blob.length+' chars: '+j.blob.slice(0,60)+'...':j.blob));if(j.blob)say('readable words in it: '+(/log|pain|stage|date/.test(atob(j.blob.replace(/-/g,'+').replace(/_/g,'/')))?'YES':'none'))};
+c.onclick=async()=>{clear();const n={};for(let i=0;i<60;i++){const k=(await go({op:'get',id:'0'.repeat(32),token:'0'.repeat(64)})).slice(0,22);n[k]=(n[k]||0)+1}say(JSON.stringify(n,null,1))};
+d.onclick=async()=>{clear();const f=(JSON.parse(localStorage.getItem('check2:data')||'{}')).follow;if(!f||!f.id)return say('no link');say('close: '+await go({op:'close',id:f.id,token:f.read}));say('after: '+await go({op:'get',id:f.id,token:f.read}))};
+e.onclick=()=>{clear();for(const k of Object.keys(localStorage))if(/^check[12]:/.test(k))localStorage.removeItem(k);say('left: '+Object.keys(localStorage).join(', '))};
+</script>
