@@ -9,7 +9,7 @@ export default async req => {
   const s = getStore({ name: 'links', consistency: 'strong' });
   const store = {
     get: async k => { const r = await s.getWithMetadata(k, { type: 'json' }); return r ? { v: r.data, tag: r.etag } : null; },
-    set: async (k, v, tag) => (await s.setJSON(k, v, tag ? { onlyIfMatch: tag } : { onlyIfNew: true })).modified,
+    set: async (k, v, tag) => (await s.setJSON(k, v, tag ? { onlyIfMatch: tag } : tag === null ? { onlyIfNew: true } : {})).modified,
     del: k => s.delete(k), list: async () => (await s.list()).blobs.map(b => b.key)
   };
   const r = await handle(await req.text(), store, process.env);
