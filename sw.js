@@ -1,6 +1,6 @@
 /* Keeps the whole app on the phone, so it opens with no internet.
    Entries are not in here: they live in the phone's own storage, and no update touches them. */
-const VERSION = 'steady-shell 1.1.0';
+const VERSION = 'steady-shell 1.1.1';
 const BASE = new URL('./', self.location).pathname;
 const FILES = ['index.html', 'app.css', 'config.js', 'figure.js', 'exercises.js', 'info.js', 'core.js', 'sync.js', 'app.js', 'fonts/next-latin.woff2', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-mask.png'].map(f => BASE + f);
 

@@ -8,7 +8,7 @@ html{font-size:19px;-webkit-text-size-adjust:100%;background:var(--bg)}html.big{
 body{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;line-height:1.4;color:var(--ink);background:var(--bg);-webkit-tap-highlight-color:transparent}
 #app{outline:0;max-width:34rem;margin:auto}
 [hidden]{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sr{position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .col{display:flex;flex-direction:column;gap:.9rem;padding:calc(env(safe-area-inset-top) + .7rem) calc(env(safe-area-inset-right) + 1rem) calc(env(safe-area-inset-bottom) + 1rem) calc(env(safe-area-inset-left) + 1rem)}
 .fill{min-height:100vh;min-height:100dvh}
 .end{margin-top:auto}.stack{display:flex;flex-direction:column;gap:.6rem}
