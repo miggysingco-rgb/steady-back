@@ -130,9 +130,10 @@
 
   /* what someone following sees: no check answers, and a warning sign only when allowed */
   function snapshot(d, withFlags) {
-    return { v: 1, stage: d.plan.stage, dose: d.plan.dose, start: d.check ? d.check.pain : null, log: d.log.slice(-800).map(r => [r.t, r.m, r.s, r.p, r.pl, (r.h || []).length, r.e ? 1 : 0]), flags: withFlags ? d.flags.slice(-20) : null };
+    const f = d.flags[d.flags.length - 1];                          // only what the Sharing screen says, and nothing else
+    return { v: 2, stage: d.plan.stage, log: d.log.slice(-800).map(r => [r.t, r.m, r.s, r.p]), flags: withFlags && f && f.k !== 'cleared' ? [{ t: f.t }] : null };
   }
-  const unpack = s => ({ stage: s.stage, dose: s.dose, start: s.start, flags: s.flags, log: s.log.map(a => ({ t: a[0], m: a[1], s: a[2], p: a[3], pl: a[4], hn: a[5], e: a[6] })) });
+  const unpack = s => ({ stage: s.stage, flags: s.flags, log: s.log.map(a => ({ t: a[0], m: a[1], s: a[2], p: a[3] })) });
 
   root.Core = { DAY, KEY, KEEP, fresh, upgrade, load, save, judge, find, level, dose, setSeconds, watchSeconds, build, steps, usual, finish, comeBack, recheckDue, snapshot, unpack, clamp };
 })(typeof window === 'undefined' ? globalThis : window);
