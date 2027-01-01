@@ -35,3 +35,9 @@ test('the service refuses strangers, old copies, oversize and too many links', a
   for (let i = 0; i < 19; i++) assert.equal(await go({ op: 'create', id: String(i).padStart(32, '0'), read: R, join: J }), 200); assert.equal(await go({ op: 'create', id: h(32, 'f'), read: R, join: J }), 429); assert.equal(m.size, 20); assert.equal(await go({ op: 'create', id: h(32, 'f'), read: R, join: J }, 1e12 + 8 * DAY), 200); assert.ok(m.size === 2);
   assert.equal((await handle('{', store)).status, 400); assert.equal(await go({ op: 'get', id: '../x', token: R }), 400);
 });
+test('what leaves the phone is only what the Sharing screen lists', async () => {
+  const W = await world(), a = W.phone(), b = W.phone(); onboard(a, { pain: 4 }); await pair(W, a, b, true); train(a, 2); await settle(a); await b.w.Steady.pull(); const got = b.data().follow.data;
+  assert.deepEqual(Object.keys(got).sort(), ['flags', 'log', 'stage', 'v']); assert.equal(got.flags, null); assert.equal(got.log[0].length, 4); assert.equal(got.log[0][3], 2);
+  a.w.Steady.go('home'); a.tap('[data-act=newsign]'); a.tap('[data-act=sign][data-v=doctor]'); await settle(a); await b.w.Steady.pull(); assert.deepEqual(Object.keys(b.data().follow.data.flags[0]), ['t']);
+  a.tap('[data-act=cleared]'); await settle(a); await b.w.Steady.pull(); assert.equal(b.data().follow.data.flags, null, 'cleared by a doctor is not a warning sign');
+});

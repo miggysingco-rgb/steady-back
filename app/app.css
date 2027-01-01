@@ -9,7 +9,7 @@ body{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;line-height:1
 #app{outline:0;max-width:34rem;margin:auto}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.col{display:flex;flex-direction:column;gap:.9rem;padding:calc(env(safe-area-inset-top) + .7rem) 1rem calc(env(safe-area-inset-bottom) + 1rem)}
+.col{display:flex;flex-direction:column;gap:.9rem;padding:calc(env(safe-area-inset-top) + .7rem) calc(env(safe-area-inset-right) + 1rem) calc(env(safe-area-inset-bottom) + 1rem) calc(env(safe-area-inset-left) + 1rem)}
 .fill{min-height:100vh;min-height:100dvh}
 .end{margin-top:auto}.stack{display:flex;flex-direction:column;gap:.6rem}
 h1{font-size:1.45rem;line-height:1.15;font-weight:750;text-wrap:balance}h1.big{font-size:1.75rem}h2{font-size:1.25rem;line-height:1.2;margin-top:.8rem}h3{font-size:1rem}
@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 
 /* session */
 .v-session{overflow:hidden}
-.player{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + .5rem) .9rem calc(env(safe-area-inset-bottom) + .7rem);gap:.45rem}
+.player{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + .5rem) calc(env(safe-area-inset-right) + .9rem) calc(env(safe-area-inset-bottom) + .7rem) calc(env(safe-area-inset-left) + .9rem);gap:.45rem}
 .player .bar h1{font-size:1.2rem;text-align:center}.prog{display:flex;gap:4px}.prog i{flex:1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.prog b{display:block;height:100%;width:0;background:var(--main)}.prog .full b{width:100%!important}
 .stage{position:relative;flex:1;min-height:0;background:var(--room);border-radius:var(--r);overflow:hidden}#pfig{position:absolute;inset:0}
 .side{position:absolute;left:.8rem;top:.7rem;font-weight:800;font-size:.95rem;background:var(--card);border-radius:99px;padding:.15rem .8rem}.side:empty{display:none}
@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 @media (max-height:700px){.word{font-size:1.9rem}.num{font-size:2.6rem}.count{min-height:2.7rem}.cue{min-height:0;font-size:1rem}}
 
 /* sheets */
-#sheet{position:fixed;inset:0;background:#08151ccc;z-index:5;display:flex;align-items:flex-end;justify-content:center}.panel{width:100%;max-width:34rem;max-height:94dvh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:1.2rem 1rem calc(env(safe-area-inset-bottom) + 1rem);display:flex;flex-direction:column;gap:.65rem;outline:0}.panel h2{font-size:1.5rem;margin:0}.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.panel .signs li{padding:.45rem .7rem}
+#sheet{position:fixed;inset:0;background:#08151ccc;z-index:5;display:flex;align-items:flex-end;justify-content:center}.panel{width:100%;max-width:34rem;max-height:94dvh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:1.2rem 1rem calc(env(safe-area-inset-bottom) + 1rem);display:flex;flex-direction:column;gap:.65rem;outline:0}.panel h2{font-size:1.5rem;margin:0}.panel .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}html.big .panel .grid button{padding-left:.3rem;padding-right:.3rem;font-size:.95rem;gap:.35rem}.panel .signs li{padding:.45rem .7rem}
 #toast{position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 1rem);max-width:32rem;margin:auto;padding:.9rem 1.1rem;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 
 /* after */
@@ -95,3 +95,68 @@ summary{min-height:2.8rem;display:flex;align-items:center;font-weight:700;cursor
 .v-after h1{text-align:center;margin-top:5vh;font-size:2rem}
 .dots{min-width:0}.dots i{flex:0 1 1.3rem;min-width:0}.faces{grid-template-columns:repeat(3,minmax(0,1fr))}.face{width:min(5rem,86%);height:auto}.nextup{min-width:0}html.big .ctl{grid-template-columns:1fr 1fr 2.9rem}html.big .ctl button{font-size:.92rem}html.big .ctl .ic{width:1.2em}html.big .home{gap:.6rem}html.big .home .tall{min-height:8rem}html.big .home .start{min-height:4.4rem;font-size:1.7rem}@media (max-height:700px){.home{gap:.5rem;padding-top:.3rem;padding-bottom:.4rem}.home .tall{min-height:7.5rem}.home .start{min-height:4.2rem;font-size:1.7rem}.home .quiet{min-height:2.7rem}.home .text{min-height:2rem;padding:.1rem}.home .seg button{min-height:2.6rem}}
 html.big .home .tall{flex-basis:8rem}html.big .progress-link .week i{width:1.25rem;height:1.25rem}@media (max-height:700px){.home .tall{flex-basis:7.5rem}.home .text{min-height:2.4rem}}.breath{background:var(--card);border-radius:99px;padding:.15rem .2rem .15rem .8rem}.breath i{width:1.9rem;height:1.9rem}
+
+/* iPhone habits: no grey callout or text selection on a long press, no page bounce during a session */
+button,.player,.scene,.stairs,.week,.faces,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.v-session{overscroll-behavior:none}
+
+/* one screen, no scrolling: the picture takes what is left over, and the buttons keep their place */
+.v-check .col.fill:has(>.ticks)>.end,.v-install .end{position:sticky;bottom:0;z-index:1;background:var(--bg);padding:.5rem 1rem calc(env(safe-area-inset-bottom) + .6rem);margin:auto -1rem calc(-1*env(safe-area-inset-bottom) - .6rem)}
+@media (orientation:portrait){
+  .home,.col.fill:has(>.mid){height:100vh;height:100dvh}.home>.tall,html.big .home .tall{flex:1 1 0;height:0;min-height:7.5rem}.col.fill>.mid{flex:1 1 0;height:0;min-height:8.5rem}
+  .home>*,.col.fill:has(>.mid)>*{flex-shrink:0}.home>.tall,.col.fill>.mid{flex-shrink:1}
+  .v-check .ticks{gap:.35rem}.v-check .ticks button{min-height:2.75rem;padding:.35rem .9rem}
+}
+/* small iPhones, and Safari while its bars are showing */
+@media (orientation:portrait) and (max-height:700px){
+  .col.fill{gap:.6rem;padding-top:calc(env(safe-area-inset-top) + .4rem);padding-bottom:calc(env(safe-area-inset-bottom) + .6rem)}h1.big{font-size:1.5rem}.primary,.quiet{min-height:2.9rem}
+  .hero .scene{height:32vh}.bodies button{min-height:0;padding:.6rem .3rem}.bodies svg{height:min(10rem,28vh)}.v-after h1{margin-top:1vh;font-size:1.6rem}.face{width:min(4.3rem,80%)}.facebtn{padding:.6rem .2rem .5rem}
+  .tick{width:4.6rem;height:4.6rem}.tick .ic{width:2.8rem;height:2.8rem}.done p{margin-bottom:0;font-size:1.05rem}.done .stairs{height:5rem;min-height:5rem!important;margin:.2rem auto}
+  html.big .home>.tall,html.big .home .tall{min-height:5rem}html.big .home{gap:.35rem}html.big .home .start{min-height:3.7rem;font-size:1.5rem}html.big .home .quiet,html.big .home .seg button,html.big .home .bar{min-height:2.3rem}html.big .home .round{width:2.3rem;height:2.3rem}html.big .home .text{min-height:2rem}html.big .done .stairs{height:3.5rem;min-height:3.5rem!important}
+  html.big .player .forms{grid-template-columns:1fr}html.big .player .forms figure:first-child{display:none}html.big .player .forms figure{display:grid;grid-template-columns:6rem minmax(0,1fr);align-items:center}html.big .player .forms figure>div{height:3.6rem}html.big .player .forms figcaption{min-height:0}html.big .player .cue{font-size:.95rem;line-height:1.25}html.big .player .bar h1{font-size:1rem}html.big .player .word{font-size:1.4rem}html.big .player .num{font-size:1.9rem}html.big .player .count{min-height:0}html.big .ctl button{min-height:2.7rem}
+  .stopsign{width:4.2rem;height:4.2rem;font-size:2.8rem;margin-top:0}.stop p{font-size:1.02rem}.how li{padding:.65rem .9rem}
+}
+@media (orientation:portrait) and (max-height:600px){
+  .home{gap:.35rem}.home>.tall{min-height:6rem}html.big .home>.tall,html.big .home .tall{min-height:4rem}html.big .tick{width:3.4rem;height:3.4rem}.col.fill>.mid{min-height:6rem}.home .start,html.big .home .start{min-height:3.7rem;font-size:1.5rem}.home .quiet{min-height:2.4rem}.home .seg button{min-height:2.4rem}.home .bar{min-height:2.6rem}.home .round{width:2.6rem;height:2.6rem}
+  .forms figure>div{height:4rem}.forms figcaption{min-height:1.8rem}.player{gap:.35rem}.player .bar{min-height:2.6rem}.player .round{width:2.6rem;height:2.6rem}.watch .word{font-size:1.5rem}.watch .num{font-size:1.8rem}.watch .count{min-height:0}
+  .signs{gap:.35rem}.signs li{padding:.4rem .7rem .4rem .9rem}
+}
+html.big .side,html.big .breath{font-size:.75rem}html.big .side{padding:.15rem .5rem}html.big .breath{padding-left:.5rem;gap:.25rem}html.big .breath i{width:1.5rem;height:1.5rem}
+@media (max-width:350px){.side,.breath{font-size:.75rem}.side{padding:.15rem .5rem}.breath{padding-left:.5rem;gap:.25rem}.breath i{width:1.5rem;height:1.5rem}.ctl,html.big .ctl{grid-template-columns:1fr 1fr}.nextup{display:none}.seg button{font-size:.88rem}}
+
+/* the phone held sideways: the picture on the left, everything to read and tap on the right */
+@media (orientation:landscape) and (max-height:32rem){
+  #app{max-width:60rem}.col{max-width:44rem;margin:auto;gap:.6rem;padding-top:calc(env(safe-area-inset-top) + .5rem);padding-bottom:calc(env(safe-area-inset-bottom) + .6rem)}
+  .col:has(>.scene),.col:has(>.hero),.done,.stop,.col.fill:has(>.bodies),.col.fill:has(>.faces){max-width:none}
+  h1.big{font-size:1.4rem}html.big{font-size:20.5px}.primary,.quiet{min-height:2.9rem}
+
+  /* session */
+  .player{max-width:none;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:.3rem 1rem;padding-bottom:calc(env(safe-area-inset-bottom) + .5rem)}
+  .prog{grid-column:1/-1}.stage{grid-column:1;grid-row:2/5}.player>.bar,.now,.ctl{grid-column:2}.player .bar{min-height:2.7rem;gap:.3rem}.player .bar h1{font-size:1.05rem}.player .round{width:2.7rem;height:2.7rem}
+  .now{align-self:center;min-height:0}.word{font-size:1.9rem}.num{font-size:2.8rem}.count{min-height:0}.cue{font-size:1rem;min-height:0}.watch .word{font-size:1.5rem}.watch .num{font-size:1.8rem}.watch .count{min-height:0}
+  .forms{gap:.5rem}.forms figure>div{height:min(7rem,21vh)}.forms figcaption{min-height:0;font-size:.8rem;padding:.3rem .5rem;gap:.25rem}
+  .ctl,html.big .ctl{grid-template-columns:1fr 1fr}.nextup{display:none}
+
+  /* home */
+  .home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-auto-rows:min-content;align-content:center;gap:.45rem 1rem}
+  .home>*{grid-column:2}.home>.bar{grid-column:1;grid-row:1;min-height:2.7rem}.home>.tall,html.big .home .tall{grid-column:1;grid-row:2/span 5;height:0;min-height:100%;align-self:stretch}.home>.start{grid-row:1/span 2}.home>.note{grid-row:7;margin:0}
+  .home .start,html.big .home .start{min-height:3.9rem;font-size:1.5rem}.home .quiet{min-height:2.45rem}.home .seg button{min-height:2.45rem}.home .text{min-height:2.45rem;padding:.1rem}.home .progress-link{padding:0}.home .progress-link .stairs{height:2.5rem}.home{gap:.35rem 1rem}.v-check .col.fill:has(>.ticks) .ticks{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+
+  /* a picture with a question, and the first page */
+  .col.fill:has(>.mid),.col.fill:has(>.hero){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto;align-content:start;gap:.5rem 1rem}
+  .col.fill:has(>.mid)>*,.col.fill:has(>.hero)>*{grid-column:2}.col.fill:has(>.mid)>.bar{grid-column:1/-1;min-height:2.7rem}.col.fill>.mid{grid-column:1;grid-row:2/span 3;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 4.6rem);min-height:0;max-height:none}
+  .col.fill>.hero{grid-column:1;grid-row:1/span 2}.hero .scene{height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1.2rem)}.col.fill:has(>.hero)>h1{align-self:end}
+  .col.fill:has(>.mid) .stack{gap:.45rem;margin-top:0}.col.fill:has(>.mid) .stack button{min-height:2.65rem}.col.fill:has(>.mid)>p{font-size:1rem;margin:0}
+
+  /* faces in one row, bodies lower */
+  .faces{grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem}.facebtn{padding:.6rem .1rem .5rem}.face{width:min(4.4rem,86%)}.v-after h1{margin-top:1vh;font-size:1.6rem}
+  .bodies button{min-height:0;padding:.5rem .3rem}.bodies svg{height:min(9rem,32vh)}
+  .dots i{height:.35rem}
+
+  /* the end, and a stop */
+  .done{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;align-content:center;gap:.3rem 1.5rem}.done .tick{width:4.6rem;height:4.6rem;grid-column:1;grid-row:1;margin:0 auto}.done .tick .ic{width:2.8rem;height:2.8rem}.done h1,.done p{grid-column:1}.done p{margin:0 auto}.done p{align-self:start}.done .week{grid-column:2;grid-row:1}.done .stairs{grid-column:2;grid-row:2;height:5rem;min-height:5rem!important;margin:0 auto}.done .end{grid-column:2;grid-row:3;margin-top:.4rem}
+  .stop{display:grid;grid-template-columns:auto 1fr;grid-auto-rows:min-content;align-content:center;gap:.4rem 1.2rem}.stop>*{grid-column:2}.stopsign{grid-column:1;grid-row:1/span 3;width:4.6rem;height:4.6rem;font-size:3rem;margin-top:0}.stop p{font-size:1rem}
+
+  /* sheets and lists */
+  .panel{max-width:44rem;padding:1rem calc(env(safe-area-inset-right) + 1rem) calc(env(safe-area-inset-bottom) + .8rem) calc(env(safe-area-inset-left) + 1rem)}.panel .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(4,1fr)}.cards div{height:6.5rem}
+  .col:has(>.forms){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.6rem 1rem}.col:has(>.forms)>*{grid-column:1/-1}.col:has(>.forms)>.scene{grid-column:1;height:auto;min-height:0;align-self:stretch}.col:has(>.forms)>.forms{grid-column:2;grid-template-columns:1fr;align-content:center}.col>.forms figure>div{height:min(6.5rem,26vh)}
+}
