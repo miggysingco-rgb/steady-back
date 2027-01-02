@@ -8,16 +8,31 @@ window.INFO = {
   ],
   rules: [
     ['More', 'Three good sessions in a row add a little time or a repeat. After at least 14 days, and nine good sessions in a step, the next step opens by itself.'],
-    ['Same', 'Pain one face higher than usual, an exercise that hurt, or a session stopped early: nothing changes, and only the exercise that hurt gets easier.'],
+    ['Same', 'Pain one face higher than usual, an exercise that hurt, or a session stopped early: nothing changes, and only the exercise that hurt gets easier. A loosening move that hurt is left out for 30 days.'],
     ['Less', 'Pain two or more faces higher than usual: the next sessions drop back. Twice in a row: the app stops and asks you to be examined.'],
+    ['One minute', 'Three one-minute sessions count as one toward the next step.'],
+    ['Called away', 'Every finished exercise is saved at once. Go on any time that day. After that, what was done still counts, and the rest is let go without changing anything.'],
+    ['Walking', 'It starts at 5 minutes. Three good walks add 2, up to 30. A bad day after a walk takes 2 off.'],
     ['After a break', 'Eight days or more: a little lighter. Two weeks: the lightest setting. Four weeks: one step back, with the warning signs asked again.']
   ],
   rulesWhy: 'These limits are this app\u2019s own cautious choice. They borrow the idea of a pain-monitoring rule from a small tendon trial. In chronic pain, trials could not show that exercise with some pain is better or worse than exercise without it, and their certainty was low.',
   thin: [
     'Scoliosis in adults: a 2018 review found one controlled trial. It had 130 adults with main curves under 35 degrees, 20 weeks of supervised training that included self-correction and cognitive behavioural therapy. This app is not that programme.',
     'Exercise is not expected to straighten an adult curve. The aims here are less pain, more strength and easier days. Exercises that treat one side only, to change a curve, are left out: the studies behind them are in teenagers and not randomised.',
-    'No type of exercise has proved better than the others for long-lasting back pain. The best one is the one you keep doing.',
+    'Reviews disagree on whether one type of exercise is best. One large comparison of 217 trials favoured Pilates, McKenzie therapy and functional restoration, and still advised people to do the exercise they enjoy. The best one is the one you keep doing.',
     'No trial has tested this exact plan, its session lengths or its rules for moving up.'
+  ],
+  /* the gentle moves, the walk and the one-minute session */
+  more: [
+    { name: 'Loosening', why: 'One gentle move in every 10 minute session and in every other 5 minute one. In a trial of 100 people with chronic back pain, stretching at home eased pain as much as trunk control exercises did. Each did 40 minutes a session, far more than here.', src: [17] },
+    { name: 'Walking', why: 'Walking eased chronic back pain about as much as other exercise in two reviews of small trials. In 701 adults who had just recovered from back pain, a walking programme with a physiotherapist gave a median of 208 days before it came back, against 112 without.', src: [19, 20, 21] },
+    { name: 'One minute', why: 'One or two standing moves, for days with no time. The aim is to keep the habit. It is not a replacement for the longer sessions.', src: [22] }
+  ],
+  moreThin: [
+    'Loosening: adding trunk stretches to trunk control exercises made no extra difference in a trial of 34 people. Here they are for comfort and variety.',
+    'Walking: adding it to exercise gave no further gain in the short term in one review. The walking programme that delayed new episodes was tested in people who had recovered, not in chronic pain, and it brought more foot, knee and leg complaints, 100 against 54.',
+    'One minute: short exercise breaks at work did not lower pain in a small trial of 29 office workers, who did about one or two of the five breaks a day.',
+    'Scoliosis: a 2020 review of degenerative scoliosis found no study of physical therapy it could use. No study here tested loosening moves or walking in adults with scoliosis, so every move is done to both sides or straight ahead, and stays in the easy middle.'
   ],
   sources: [
     ['Hayden and others, 2021, Cochrane review. 249 trials: exercise probably lowers long-lasting back pain by about 15 points out of 100 compared with no treatment or usual care. The gain in function was smaller.', '10.1002/14651858.CD009790.pub2'],
@@ -34,7 +49,15 @@ window.INFO = {
     ['Jakobsen and others, 2015, randomised trial of five 10 minute sessions a week in 200 health workers. About 2 sessions a week were done at work and 1 at home, and work did better.', '10.1177/1403494815590936'],
     ['Finucane and others, 2020, international framework for warning signs of serious spinal disease. Most single signs are weak evidence on their own, so this app errs on the side of asking you to be seen.', '10.2519/jospt.2020.9971'],
     ['Tran and others, 2025, systematic review of painful against pain-free exercise in chronic pain, 16 trials.', '10.2519/jospt.2025.13253'],
-    ['Silbernagel and others, 2007, randomised trial of a pain-monitoring rule in 38 people with Achilles tendon pain.', '10.1177/0363546506298279']
+    ['Silbernagel and others, 2007, randomised trial of a pain-monitoring rule in 38 people with Achilles tendon pain.', '10.1177/0363546506298279'],
+    ['Hayden and others, 2021, network meta-analysis. 217 trials, 20,969 people with chronic low back pain. Compared types of exercise with each other.', '10.1016/j.jphys.2021.09.004'],
+    ['Turci and others, 2023, randomised trial, 100 people with chronic low back pain. Self-stretching and motor control exercise had very similar effects for 26 weeks.', '10.1016/j.jphys.2023.02.016'],
+    ['Coutinho and others, 2026, randomised trial, 34 people. Trunk stretching added to stabilisation exercise made no extra difference.', '10.1590/1414-431X2025e14863'],
+    ['Vanti and others, 2019, systematic review, 5 trials. Walking and exercise had similar effects in chronic low back pain. Adding walking to exercise gave no more in the short term.', '10.1080/09638288.2017.1410730'],
+    ['Sitthipornvorakul and others, 2018, meta-analysis, 9 trials of walking in chronic low back pain. As good as other treatments without drugs, on low to moderate quality evidence.', '10.1016/j.msksp.2017.12.003'],
+    ['Pocovi and others, 2024, the WalkBack randomised trial, 701 adults who had recently recovered from low back pain.', '10.1016/S0140-6736(24)00755-4'],
+    ['Tsuboi and others, 2021, randomised trial of short exercise breaks at work, 29 office workers with long-lasting back pain. No difference in pain.', '10.1136/bmjopen-2020-040101'],
+    ['Schoutens and others, 2020, systematic review of treatment without surgery in adult degenerative scoliosis. 6 studies, none of physical therapy.', '10.1093/pm/pnz253']
   ],
   emergency: [
     'New numbness or tingling around your genitals, buttocks or back passage',
