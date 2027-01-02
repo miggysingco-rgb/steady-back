@@ -98,7 +98,7 @@ summary{min-height:2.8rem;display:flex;align-items:center;font-weight:700;cursor
 .lists{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.lists>div{background:var(--card);border-radius:18px;padding:.8rem 1rem}.lists ul{list-style:none;padding:0}.lists li{padding:.25rem 0;line-height:1.2}.onstate{display:grid;grid-template-columns:auto 1fr;gap:0 .7rem}.onstate p{grid-column:2}
 .field{display:flex;flex-direction:column;gap:.35rem;font-weight:700}textarea{font:500 1rem/1.35 ui-monospace,monospace;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.7rem;resize:none;width:100%}.code{background:var(--card);border-radius:20px;padding:1rem;display:flex;flex-direction:column;gap:.7rem}output{font:600 1rem/1.4 ui-monospace,monospace;word-break:break-all;user-select:all;-webkit-user-select:all}
 .plan ul,.plan ol{padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}.cite{font-size:.85rem;color:var(--soft)}.sources{font-size:.88rem;overflow-wrap:anywhere}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (min-width:36rem){.player{max-width:34rem;margin:auto}}
 @media print{.bar,button{display:none}}
 .v-after h1{text-align:center;margin-top:5vh;font-size:2rem}
@@ -171,3 +171,20 @@ html.big .side,html.big .breath{font-size:.75rem}html.big .side{padding:.15rem .
   .panel{max-width:44rem;padding:1rem calc(env(safe-area-inset-right) + 1rem) calc(env(safe-area-inset-bottom) + .8rem) calc(env(safe-area-inset-left) + 1rem)}.panel .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(4,1fr)}.cards div{height:6.5rem}
   .col:has(>.forms){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.6rem 1rem}.col:has(>.forms)>*{grid-column:1/-1}.col:has(>.forms)>.scene{grid-column:1;height:auto;min-height:0;align-self:stretch}.col:has(>.forms)>.forms{grid-column:2;grid-template-columns:1fr;align-content:center}.col>.forms figure>div{height:min(6.5rem,26vh)}
 }
+
+/* room for the count, the walk and the two ways on */
+.pair{display:flex;flex-direction:column;gap:.65rem}
+html.big .done .tally b{min-width:3rem;height:3rem;font-size:1.7rem;padding:0 .8rem}html.big .done .tally span{font-size:.9rem}html.big .done .end{gap:.4rem}html.big .done p{margin-bottom:0}
+@media (max-width:350px){.progress-link,html.big .progress-link{grid-template-columns:auto}.progress-link .stairs{display:none}}
+@media (orientation:portrait) and (max-height:700px){.done .tally b,html.big .done .tally b{min-width:2.7rem;height:2.7rem;font-size:1.5rem;padding:0 .7rem}.done .end{gap:.4rem}.home .walk,html.big .home .walk{min-height:2.9rem}html.big .home .tally b{min-width:2rem;height:2rem;font-size:1.05rem}html.big .home .progress-link{padding:0}html.big .home .progress-link .stairs{height:2rem}html.big .home .walk{min-height:2.3rem;padding:.1rem .6rem;font-size:.95rem}html.big .home .walk small{font-size:.7rem}html.big .home .anywhere{min-height:2.7rem}}
+@media (orientation:portrait) and (max-height:600px){html.big .home{gap:.25rem}html.big .home .start{min-height:3.3rem}}
+@media (orientation:landscape) and (max-height:32rem){
+  .progress-link,html.big .progress-link{grid-template-columns:auto}.home .progress-link .stairs{display:none}.home .walk,html.big .home .walk{min-height:2.45rem;padding:.1rem .7rem;font-size:.95rem}.home .walk small{font-size:.72rem}.home .tally b,html.big .home .tally b{min-width:2.2rem;height:2.2rem;font-size:1.1rem}html.big .home .text{min-height:2.1rem}html.big .home{gap:.25rem 1rem}
+  .pair{display:grid;grid-template-columns:1fr 1fr}.panel .quiet{min-height:2.7rem}.done .end{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.done .tally b,html.big .done .tally b{min-width:3rem;height:3rem;font-size:1.6rem;padding:0 .8rem}
+}
+@media (orientation:landscape) and (max-height:350px){.home .start,html.big .home .start{min-height:3.3rem;font-size:1.35rem}.home .text{min-height:2.1rem}.done .stairs{height:4rem;min-height:4rem!important}.done .tick{width:3.6rem;height:3.6rem}}
+html.big .done .tick{width:4rem;height:4rem}html.big .done .tick .ic{width:2.5rem;height:2.5rem}html.big .done .stairs{height:4.6rem;min-height:4.6rem!important}html.big .done h1.big{font-size:1.5rem}
+@media (orientation:portrait) and (max-height:700px){html.big .pair{display:grid;grid-template-columns:1fr 1fr}html.big .pair small{display:none}html.big .done .tick{width:2.9rem;height:2.9rem}html.big .done .tick .ic{width:1.8rem;height:1.8rem}html.big .done .stairs{height:3.3rem;min-height:3.3rem!important}html.big .done h1.big{font-size:1.25rem}}
+@media (orientation:portrait) and (max-height:600px){.done .stairs{height:4rem;min-height:4rem!important}html.big .done .col,html.big .done{gap:.35rem}html.big .done p{font-size:.95rem}html.big .done .quiet,html.big .done .primary{min-height:2.5rem}}
+@media (orientation:landscape) and (max-height:32rem){.home .progress-link{min-height:2.4rem}}
+@media (orientation:landscape) and (max-height:350px){.home .start,html.big .home .start{min-height:3rem}.home .text,html.big .home .text{min-height:2.35rem}.home .bar{min-height:2.4rem}html.big .home .quiet,html.big .home .seg button{min-height:2.2rem}html.big .home .anywhere{min-height:2.6rem}}

@@ -183,5 +183,22 @@
       this.solved = s;
     }
   }
-  root.Fig = { Figure, solve, mix, ease, gait, whole, FLOOR, L };
+
+  /* ---------- timing ---------- */
+  /* One part of a move, p from 0 to 1. The muscle lights up first, for up to 0.7 s, and then the body moves.
+     Gives how far into the move, how lit the muscle is, and the short pulse as it lights up. */
+  function part(e, kind, p, secs) {
+    if (e.breath) return kind === 'go' ? [ease(p), 0, 0] : kind === 'hold' ? [1, 0, 0] : kind === 'back' ? [1 - ease(p), Math.min(1, p * 2.5), 0] : [0, 1 - p, 0];   // firm on the breath out
+    if (kind === 'go') { const lead = Math.min(.7, secs * .3) / secs; return [ease((p - lead) / (1 - lead)), Math.min(1, p / lead), Math.max(0, 1 - Math.abs(p - lead) * secs / .35)]; }
+    if (kind === 'hold') return [1, .85 + .15 * Math.cos(p * secs * 3), 0];
+    return kind === 'back' ? [1 - ease(p), 1 - p, 0] : [0, 0, 0];
+  }
+  const swing = (e, t) => e.fig.gait ? t / e.loop : .5 - .5 * Math.cos(t * Math.PI * 2 / e.loop);
+  function pose(e, t, hold) {                                        // where everything is, t seconds into one repeat
+    if (e.loop) return [swing(e, t), 1, 0];
+    const [go, back, rest] = e.tempo, h = hold == null ? Math.min(2.4, Math.max(.6, e.dose[0][1])) : hold, gap = Math.max(.8, rest * .6); t %= go + h + back + gap;
+    return t < go ? part(e, 'go', t / go, go) : t < go + h ? part(e, 'hold', (t - go) / h, h) : t < go + h + back ? part(e, 'back', (t - go - h) / back, back) : part(e, 'rest', (t - go - h - back) / gap, gap);
+  }
+  const slip = t => { t %= 5; return t < 1.1 ? 0 : t < 2 ? ease((t - 1.1) / .9) : t < 3.5 ? 1 : t < 4.3 ? 1 - ease((t - 3.5) / .8) : 0; };   // the right way, into the mistake, and back
+  root.Fig = { Figure, part, pose, slip, swing, solve, mix, ease, gait, whole, FLOOR, L };
 })(typeof window === 'undefined' ? globalThis : window);

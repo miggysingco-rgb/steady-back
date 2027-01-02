@@ -40,21 +40,7 @@
       return moves ? { f, e, bad, t: 0 } : null;
     }).filter(Boolean);
   }
-  /* One part of a move, p from 0 to 1. The muscle lights up first, for up to 0.7 s, and then the body moves.
-     Gives how far into the move, how lit the muscle is, and the short pulse as it lights up. */
-  function part(e, kind, p, secs) {
-    if (e.breath) return kind === 'go' ? [Fig.ease(p), 0, 0] : kind === 'hold' ? [1, 0, 0] : kind === 'back' ? [1 - Fig.ease(p), Math.min(1, p * 2.5), 0] : [0, 1 - p, 0];   // firm on the breath out
-    if (kind === 'go') { const lead = Math.min(.7, secs * .3) / secs; return [Fig.ease((p - lead) / (1 - lead)), Math.min(1, p / lead), Math.max(0, 1 - Math.abs(p - lead) * secs / .35)]; }
-    if (kind === 'hold') return [1, .85 + .15 * Math.cos(p * secs * 3), 0];
-    return kind === 'back' ? [1 - Fig.ease(p), 1 - p, 0] : [0, 0, 0];
-  }
-  const swing = (e, t) => e.fig.gait ? t / e.loop : .5 - .5 * Math.cos(t * Math.PI * 2 / e.loop);
-  function pose(e, t, hold) {                                        // where everything is, t seconds into one repeat
-    if (e.loop) return [swing(e, t), 1, 0];
-    const [go, back, rest] = e.tempo, h = hold == null ? Math.min(2.4, Math.max(.6, e.dose[0][1])) : hold, gap = Math.max(.8, rest * .6); t %= go + h + back + gap;
-    return t < go ? part(e, 'go', t / go, go) : t < go + h ? part(e, 'hold', (t - go) / h, h) : t < go + h + back ? part(e, 'back', (t - go - h) / back, back) : part(e, 'rest', (t - go - h - back) / gap, gap);
-  }
-  const slip = t => { t %= 5; return t < 1.1 ? 0 : t < 2 ? Fig.ease((t - 1.1) / .9) : t < 3.5 ? 1 : t < 4.3 ? 1 - Fig.ease((t - 3.5) / .8) : 0; };   // the right way, into the mistake, and back
+  const { part, pose, slip, swing } = Fig;
   let prev = 0;
   function frame(ts) {
     const speed = window.__speed || 1, dt = Math.min(.1, (ts - prev) / 1000 || 0) * speed; prev = ts;
@@ -256,9 +242,9 @@
     if (!$('.strolls')) return; if (!ringL || !$('#ring').lastElementChild.getAttribute('d')) ring();
     const s = (now() - D.walk.on) / 1000, goal = D.walk.min * 60, at = s >= goal ? 'done' : s >= goal / 2 ? 'half' : 'go', t = `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
     if ($('#num').textContent !== t) { $('#num').textContent = t; fill(s / goal); }
-    if (at !== said) { const first = !said; said = at; $('#cue').textContent = { go: 'Any pace where you can still talk. You can lock your phone, the time keeps going.', half: 'Halfway. A good moment to turn back.', done: `That\u2019s your ${mins(D.walk.min)}. Stop or go on, as you like.` }[at]; if (!first) { tone(at === 'done' ? 880 : 660, .5, .2); word2(at === 'done' ? 'Walk done' : 'Halfway'); } }
+    if (at !== said) { const first = !said; said = at; $('#cue').textContent = { go: 'Any pace where you can still talk. You can lock your phone, the time keeps going.', half: 'Halfway. A good moment to turn back.', done: `That\u2019s your ${mins(D.walk.min)}. Stop or go on, as you like.` }[at]; if (!first) { tone(at === 'done' ? 880 : 660, .5, .2); announce(at === 'done' ? 'Walk done' : 'Halfway'); } }
   }
-  const word2 = t => { $('#say').textContent = t; };
+  const announce = t => { $('#say').textContent = t; };
   function walkend() { const t = now(), m = Core.minutes(D, D.walk.on, t); D.walk.on = null; awake(false); if (m < 1) { save(); toast('Less than a minute, so it isn\u2019t counted.'); return go('home'); } D.walk.wait = { t, m }; save(); go('after'); }
   let res = 'good';
   const SAY = { good: ['Done', 'Same again next time.'], more: ['Done', 'Your back is coping well. Next time adds a little.'], stage: ['You moved up a step', 'New exercises next time. Watch each one first.'], same: ['Done', 'We\u2019ll keep it as it is next time.'], walk: ['Done', 'A good walk. Same again next time.'], further: ['Done', 'Your next walk is 2 minutes longer.'], worse: ['Done. Go easy today', 'Next time is lighter. If it\u2019s still worse tomorrow, have your back examined.'] };
@@ -267,7 +253,7 @@
 
   /* ---------- sheets ---------- */
   const SH = {
-    pause: () => `<h2>Paused</h2><button class="primary" data-act="resume">${ic('play')}Go on</button><button class="quiet" data-act="leave">${ic('later')}<span>I have to go<small>${S && S.done.length ? 'Go on from here later today' : 'Start again when you can'}</small></span></button><div class="grid">${[['watch', 'again', 'Watch again'], ['slow', 'slow', D.set.slow ? 'Normal speed' : 'Slower'], ['easier', 'easy', 'Easier'], ['harder', 'hard', 'Harder'], ['skip', 'skip', 'Skip this'], ['stop', 'close', 'End here']].map(([a, i, t]) => `<button class="quiet" data-act="${a}">${ic(i)}${t}</button>`).join('')}</div>`,
+    pause: () => `<h2>Paused</h2><div class="pair"><button class="primary" data-act="resume">${ic('play')}Go on</button><button class="quiet" data-act="leave">${ic('later')}<span>I have to go<small>${S && S.done.length ? 'Go on from here later today' : 'Start again when you can'}</small></span></button></div><div class="grid">${[['watch', 'again', 'Watch again'], ['slow', 'slow', D.set.slow ? 'Normal speed' : 'Slower'], ['easier', 'easy', 'Easier'], ['harder', 'hard', 'Harder'], ['skip', 'skip', 'Skip this'], ['stop', 'close', 'End here']].map(([a, i, t]) => `<button class="quiet" data-act="${a}">${ic(i)}${t}</button>`).join('')}</div>`,
     hurts: () => `<h2>What would help?</h2><button class="primary" data-act="hurt-easier">${ic('easy')}Make it easier</button><div class="grid"><button class="quiet" data-act="hurt-skip">${ic('skip')}Skip it</button><button class="quiet" data-act="hurt-stop">${ic('close')}Stop for today</button></div><button class="quiet danger" data-act="newsign">Sharp, down my leg, numb or weak</button><button class="text" data-act="resume">I\u2019m fine, go on</button>`,
     newsign: () => `<h2>Do you have any of these now?</h2><h3 class="red">Emergency</h3><ul class="signs red">${INFO.emergency.map(x => `<li>${x}</li>`).join('')}</ul><button class="quiet danger" data-act="sign" data-v="now">Yes, one of these</button><h3>Needs a doctor first</h3><ul class="signs amber">${INFO.doctor.map(x => `<li>${x}</li>`).join('')}</ul><button class="quiet" data-act="sign" data-v="doctor">Yes, one of these</button><button class="primary" data-act="nosign">No, none of these</button>`,
     recheck: () => SH.newsign()
