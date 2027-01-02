@@ -75,3 +75,12 @@ test('the muscle lights up before the body moves, mistakes move, and the ring fi
   const w = x.q('[data-mode=bad] .warn'); const seen = new Set(); x.run(5, () => { seen.add(+w.style.opacity > .9 ? 'wrong' : +w.style.opacity < .1 ? 'right' : 'between'); return false; }, true); assert.deepEqual([...seen].sort(), ['between', 'right', 'wrong']);
   x.w.Steady.go('home'); x.tap('[data-act=start]'); until(x, () => { const c = x.w.Steady.clock; return c.mode === 'work' && c.steps[c.n] && c.steps[c.n].k === 'hold' && c.it.q.hold >= 3 && c.t > 1; }); assert.ok(x.q('#ring').classList.contains('on')); const o = parseFloat(x.q('#ring').lastElementChild.style.strokeDashoffset); x.run(1); assert.ok(parseFloat(x.q('#ring').lastElementChild.style.strokeDashoffset) < o); clean(x);
 });
+
+test('side-lying moves show the knee bent, so nobody copies a full side plank', () => {
+  const { Fig, EX } = globalThis.Fig ? globalThis : (require('../app/figure.js'), require('../app/exercises.js'), globalThis);
+  const angle = (h, k, f) => { const a = [h[0] - k[0], h[1] - k[1]], b = [f[0] - k[0], f[1] - k[1]]; return Math.acos((a[0] * b[0] + a[1] * b[1]) / Math.hypot(...a) / Math.hypot(...b)) * 180 / Math.PI; };
+  for (const id of ['h-side1', 'h-side2', 'h-side3', 'h-side4']) for (const P of [EX.E[id].fig.a, EX.E[id].fig.b]) {
+    assert.ok(angle(P.hip, P.lL.j, P.lL.p) < 115, id + ' lower knee');
+    if (id === 'h-side2' || id === 'h-side3') assert.ok(angle(P.hip, P.lR.j, P.lR.p) < 125, id + ' upper knee');
+  }
+});

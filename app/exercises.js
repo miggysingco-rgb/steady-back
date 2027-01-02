@@ -13,7 +13,9 @@
   const quadProps = [{ k: 'mat', x: 34, w: 120 }, { k: 'pillow', x: 54, y: 134, w: 38, hh: 4 }];
   const bridge = { hip: [99.1, 110], t: 211, h: -31, c: 0, an: { p: [101, 131], b: -1 } };
   const LIFT = [[[121, 101], [121, 88]]];
-  const kneesSide = { lL: { j: [140, 130], p: [150, 131] }, lR: { j: [141, 121], p: [151, 125] } };
+  /* lying on the side, seen from the front: the knees are bent, so the shins go back from the knees, and we see them lying behind on the mat */
+  const shinBack = { lL: { j: [140, 130.5], p: [149, 109.5], toe: 8, back: 1 }, lR: { j: [140.5, 121.5], p: [149.5, 100.5], toe: 8, back: 1 } };
+  const deepMat = w => [{ k: 'deep', x: 58, w, back: 103, front: 139 }];
   const stand = o => Object.assign({ v: 'side', hip: [100, 83.4], t: 90, ln: { p: [100, 132] }, lf: { p: [104, 132] } }, o);
 
   const E = {};
@@ -174,25 +176,25 @@
     slot: 'side', lvl: 1, place: 'h', pos: 2, sides: 2, tags: ['sidelie'], name: 'Leg lift, lying on your side', tempo: [2, 3, 1], words: ['Lift', 'Hold', 'Lower'], dose: [[5, 2], [6, 3], [8, 4]],
     steps: ['Lie on your side, head on a pillow, lower knee bent for balance. Put your top hand on the floor in front.', 'Brace. Lift the top leg a little, toes facing forward.', 'Lower slowly. Your trunk does not roll.'],
     cue: 'Small lift. Trunk stays still.', feel: 'The side of your top hip, and your waist.', watch: 'Do not roll backward to get the leg higher.', size: 'A small folded towel under your waist fills the gap and feels better.',
-    fig: { bad: { p: { warn: 'leg', t: 180, lR: { p: [134, 82] } }, why: 'Leg too high' }, zone: 'hip', box: [30, 62, 146, 80], a: { v: 'front', hip: [104, 122], t: 180, aL: { p: [42, 131] }, aR: { j: [84, 121], p: [84, 131] }, lL: { j: [126, 129], p: [140, 131] }, lR: { p: [152, 121] } }, b: { v: 'front', hip: [104, 122], t: 180, aL: { p: [42, 131] }, aR: { j: [84, 121], p: [84, 131] }, lL: { j: [126, 129], p: [140, 131] }, lR: { p: [148, 99] } }, props: [{ k: 'mat', x: 30, w: 135 }, { k: 'pillow', x: 46, y: 128, w: 24, hh: 8 }] }
+    fig: { bad: { p: { warn: 'leg', t: 180, lR: { p: [134, 82] } }, why: 'Leg too high' }, zone: 'hip', box: [28, 62, 144, 92], line: 106, a: { v: 'front', hip: [104, 122], t: 180, aL: { p: [42, 131] }, aR: { j: [85, 124], p: [87, 138] }, lL: { j: [122, 141], p: [139, 130], toe: -12 }, lR: { p: [152, 121] } }, b: { v: 'front', hip: [104, 122], t: 180, aL: { p: [42, 131] }, aR: { j: [85, 124], p: [87, 138] }, lL: { j: [122, 141], p: [139, 130], toe: -12 }, lR: { p: [148, 99] } }, props: [{ k: 'deep', x: 32, w: 136, back: 112, front: 148 }, { k: 'pillow', x: 46, y: 128, w: 24, hh: 8 }] }
   });
   ex('h-side2', {
     slot: 'side', lvl: 2, place: 'h', pos: 2, sides: 2, tags: ['sidelie', 'prop', 'shoulder', 'floor'], name: 'Low side lift, with help', tempo: [2, 2, 3], words: ['Lift your hip', 'Hold', 'Lower'], dose: [[3, 3], [4, 4], [5, 5]],
     steps: ['Lie on your side, propped on your forearm, elbow under your shoulder, knees bent.', 'Put your top hand on the floor in front of you to share the load.', 'Brace and lift your hip just off the floor. Knees stay down.'],
     cue: 'Push the floor away. Just clear the floor.', feel: 'The side of your waist nearest the floor.', watch: 'Stop if your shoulder hurts, and use the wall version.', size: 'Pushing hard with your top hand is fine. Use those arms.',
-    fig: { zone: 'side', zside: -1, box: [56, 74, 116, 68], bad: { p: { hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [104, 117], p: [103, 132] } }, why: 'Hips still on the floor' }, a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [106, 117], p: [103, 132] }, ...kneesSide }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [107, 115], p: [103, 132] }, ...kneesSide }, props: [{ k: 'mat', x: 60, w: 108 }], arrows: LIFT }
+    fig: { zone: 'side', zside: -1, box: [56, 74, 116, 68], bad: { p: { hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [104, 117], p: [103, 132] } }, why: 'Hips still on the floor' }, a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [106, 117], p: [103, 132] }, ...shinBack }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [107, 115], p: [103, 132] }, ...shinBack }, line: 97, props: deepMat(112), arrows: LIFT }
   });
   ex('h-side3', {
     slot: 'side', lvl: 3, place: 'h', pos: 2, sides: 2, tags: ['hold', 'sidelie', 'prop', 'shoulder', 'floor'], name: 'Side plank from the knees', tempo: [2, 2, 5], words: ['Lift', 'Hold', 'Lower'], dose: [[3, 6], [3, 8], [4, 10]],
     steps: ['Lie on your side, propped on your forearm, elbow under your shoulder, knees bent and feet behind you.', 'Brace and lift your hips until knees, hips and shoulders make one line.', 'Hold and breathe, then lower slowly.'],
     cue: 'Hips forward and up. Breathe.', feel: 'The side of your waist nearest the floor.', watch: 'Lower when your hips start to dip.', size: 'Put your top hand on the floor if the shoulder gets tired first.',
-    fig: { bad: { p: { hip: [117, 124], t: 152, bw: -3 }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [56, 74, 116, 68], a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 114], b: 1 }, ...kneesSide }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 104], b: 1 }, ...kneesSide }, props: [{ k: 'mat', x: 60, w: 108 }], arrows: LIFT }
+    fig: { bad: { p: { hip: [117, 124], t: 152, bw: -3, aR: { p: [111, 112], b: 1 } }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [56, 74, 116, 68], a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 114], b: 1 }, ...shinBack }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 104], b: 1 }, ...shinBack }, line: 97, props: deepMat(112), arrows: LIFT }
   });
   ex('h-side4', {
     slot: 'side', lvl: 4, place: 'h', pos: 2, sides: 2, tags: ['hold', 'sidelie', 'prop', 'shoulder', 'floor'], name: 'Side plank, top leg long', tempo: [2, 2, 6], words: ['Lift', 'Hold', 'Lower'], dose: [[3, 6], [3, 8], [4, 10]],
     steps: ['Set up the side plank from your knees, then straighten your top leg with its foot on the floor.', 'Brace and lift your hips into one line.', 'Hold and breathe, then lower slowly.'],
     cue: 'Push through the long leg and the forearm.', feel: 'Your waist and the outside of your hips.', watch: 'Go back to both knees if your hips dip.',
-    fig: { bad: { p: { hip: [117, 124], t: 152, bw: -3 }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [56, 72, 126, 70], a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 114], b: 1 }, lL: kneesSide.lL, lR: { p: [165, 130] } }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 104], b: 1 }, lL: kneesSide.lL, lR: { p: [165, 130] } }, props: [{ k: 'mat', x: 60, w: 118 }], arrows: LIFT }
+    fig: { bad: { p: { hip: [117, 124], t: 152, bw: -3, aR: { p: [111, 112], b: 1 } }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [56, 72, 126, 70], a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 114], b: 1 }, lL: shinBack.lL, lR: { p: [165, 130] } }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 104], b: 1 }, lL: shinBack.lL, lR: { p: [165, 130] } }, line: 97, props: deepMat(122), arrows: LIFT }
   });
 
   /* ---------- hips and legs ---------- */

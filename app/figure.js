@@ -63,12 +63,12 @@
     const b = s.b == null ? -1 : s.b;
     let k = s.j ? { j: s.j, e: s.p, over: 0 } : bend(hp, s.p, L.thigh, L.shank, b);
     if (front && !s.j) k = { j: add(hp, [k.e[0] - hp[0], k.e[1] - hp[1]], L.thigh / (L.thigh + L.shank)), e: k.e, over: k.over };
-    const f = vec(s.toe || 0), c = far ? '-far' : '';
-    part('shoe' + c, front
+    const f = vec(s.toe || 0), c = far ? '-far' : '', l = s.back ? '-far' : c;   // back: the shin points away from us, so it is darker
+    part('shoe' + l, front && s.toe == null
       ? blob([add(k.e, [-3.4, -1]), add(k.e, [3.4, -1]), add(k.e, [4.8, 3.6]), add(k.e, [-4.8, 3.6])])
       : (() => { const o = add(k.e, cw(f), 0.4), P = (x, y) => add(add(o, f, x), cw(f), y); return blob([P(-4, -2.6), P(2.5, -3.2), P(8, -0.4), P(10.6, 1.6), P(10, 3.5), P(2, 3.6), P(-4.4, 3.5), P(-5, 0.5)]); })());
-    part('sock' + c, muscle(add(k.j, [k.e[0] - k.j[0], k.e[1] - k.j[1]], 0.86), k.e, [[-0.1, 2.9, 2.9], [0.5, 2.9, 2.9], [1.2, 3, 3]], b));
-    part('leg' + c, muscle(k.j, k.e, SHANK, b));
+    part('sock' + l, muscle(add(k.j, [k.e[0] - k.j[0], k.e[1] - k.j[1]], 0.86), k.e, [[-0.1, 2.9, 2.9], [0.5, 2.9, 2.9], [1.2, 3, 3]], b));
+    part('leg' + l, muscle(k.j, k.e, SHANK, b));
     part('leg' + c, muscle(hp, k.j, THIGH, b));
     part('crease' + c, line(hp, k.j, [[0.9, 1.6], [1, 3], [1.06, 0.8]], b));
     return k;
@@ -130,6 +130,7 @@
       case 'chair': return `<g class="wood"><rect x="${p.x - 14}" y="112" width="32" height="5" rx="2"/><rect x="${p.x - 16}" y="72" width="4.5" height="64" rx="2"/><rect x="${p.x + 12}" y="116" width="4" height="20" rx="1.5"/></g>`;
       case 'desk': return `<g class="wood"><rect x="${p.x}" y="${p.y}" width="${p.w || 72}" height="5" rx="2"/><rect x="${p.x + (p.w || 72) - 12}" y="${p.y + 4}" width="4.5" height="${FLOOR - p.y - 4}"/><rect x="${p.x + 20}" y="${p.y + 4}" width="4.5" height="${FLOOR - p.y - 4}"/></g>`;
       case 'mat': return `<rect class="mat" x="${p.x}" y="${FLOOR}" width="${p.w}" height="4" rx="2"/>`;
+      case 'deep': { const r = p.x + p.w, b = p.back, y = p.front || FLOOR; return `<path class="mat-top" d="M${p.x} ${y}L${p.x + 9} ${b}H${r - 5}L${r} ${y}Z"/><rect class="mat" x="${p.x}" y="${y}" width="${p.w}" height="4" rx="1.5"/>`; }   // a mat seen a little from above, with room for what lies behind
       case 'pillow': return `<rect class="pillow" x="${p.x}" y="${p.y}" width="${p.w || 20}" height="${p.hh || 7}" rx="${Math.min(3.4, (p.hh || 7) / 2)}"/>`;
     }
     return '';
@@ -161,7 +162,7 @@
       const box = f.box || [10, 12, 200, 130], s0 = solve(Object.assign({}, o.bad ? f.b : f.a, { zone: f.zone, zside: f.zside, armsBehind: f.armsBehind }));
       host.innerHTML = `<svg class="fig" viewBox="${box.join(' ')}" role="img" aria-label="${ex.name}${o.bad ? o.right ? ', the right way' : ', the wrong way: ' + src.bad.why : ''}">` +
         `<g ${o.flip ? `transform="translate(${2 * box[0] + box[2]} 0) scale(-1 1)"` : ''}>` +
-        `<path class="floor" d="M-60 ${FLOOR}H300"/>${(f.props || []).map(prop).join('')}` +
+        `<path class="floor" d="M-60 ${f.line || FLOOR}H300"/>${(f.props || []).map(prop).join('')}` +
         `<g class="body">${s0.parts.map(p => `<path class="${p.c}"/>`).join('')}<path class="hold-thing"/><path class="zone"/></g>` +
         `${(f.arrows || []).map(arrow).join('')}${o.bad ? `<circle class="warn" cx="${n(s0.warn[0])}" cy="${n(s0.warn[1])}" r="17"/>` : ''}</g></svg>`;
       this.svg = host.firstElementChild;
