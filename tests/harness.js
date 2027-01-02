@@ -1,8 +1,8 @@
 /* Opens the real app in jsdom with a clock the test controls. */
 const fs = require('fs'), path = require('path'), { JSDOM, VirtualConsole } = require(process.env.JSDOM || 'jsdom'), { webcrypto } = require('crypto');
-const A = path.join(__dirname, '../app/');
+const APP = process.env.STEADY_APP || path.join(__dirname, '../app');
 exports.open = (stored, o = {}) => {
-  const errors = [], vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(String(e.detail && e.detail.stack || e.stack || e))); vc.on('error', e => errors.push(String(e)));
+  const A = (o.app || APP) + '/', errors = [], vc = new VirtualConsole(); vc.on('jsdomError', e => errors.push(String(e.detail && e.detail.stack || e.stack || e))); vc.on('error', e => errors.push(String(e)));
   const html = fs.readFileSync(A + 'index.html', 'utf8').replace(/<script src="([^"]+)"><\/script>/g, '').replace(/<link[^>]+>/g, '');
   const dom = new JSDOM(html, { url: 'https://example.test/steady/', runScripts: 'outside-only', pretendToBeVisual: false, virtualConsole: vc, userAgent: o.ua }), w = dom.window;
   let t = o.now || Date.now(), raf = null, ts = 0; const said = [];
@@ -14,7 +14,7 @@ exports.open = (stored, o = {}) => {
   const x = { w, d: w.document, errors, said, get now() { return t; }, set now(v) { t = v; },
     q: s => w.document.querySelector(s), all: s => [...w.document.querySelectorAll(s)], text: () => (w.document.querySelector('#sheet').hidden ? '' : w.document.querySelector('#sheet').textContent + ' ') + w.document.querySelector('#app').textContent.replace(/\s+/g, ' '),
     tap: s => { const e = typeof s === 'string' ? w.document.querySelector(s) : s; if (!e) throw new Error('nothing to tap: ' + s + ' on ' + w.document.body.className + ': ' + x.text().slice(0, 200)); e.click(); },
-    run: (sec, until) => { let n = 0; w.__play = true; for (let i = 0; i < sec * 10; i++) { ts += 99.9; t += 100; n += .1; const f = raf; f(ts); if (until && until()) break; } w.__play = false; return n; },
+    run: (sec, until, all) => { let n = 0; w.__play = !all; for (let i = 0; i < sec * 10; i++) { ts += 99.9; t += 100; n += .1; const f = raf; f(ts); if (until && until()) break; } w.__play = false; return n; },
     store: () => { const r = {}; for (let i = 0; i < w.localStorage.length; i++) { const k = w.localStorage.key(i); r[k] = w.localStorage.getItem(k); } return r; }, data: () => w.Steady.data, wait: (ms = 30) => new Promise(r => setTimeout(r, ms)) };
   return x;
 };

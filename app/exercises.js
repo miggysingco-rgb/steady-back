@@ -2,6 +2,7 @@
    tempo: seconds to go, back and rest. dose: three settings of [repeats, hold seconds], lightest first. */
 (function (root) {
   'use strict';
+  const { Fig } = root;
   const mat = { k: 'mat', x: 34, w: 130 }, pil = { k: 'pillow', x: 47, y: 130, w: 22 };
   const SIT = { hip: [90, 104], foot: [115, 132] };
   const sit = (o) => Object.assign({ v: 'side', hip: SIT.hip, t: 90, ln: { p: SIT.foot }, lf: { p: [119, 132] } }, o);
@@ -11,6 +12,7 @@
   const quad = o => Object.assign({ v: 'side', hip: [84, 105.5], t: 7.4, c: 1, h: 4, an: { p: [115.8, 132.4] }, af: { p: [119, 132.4] }, ln: { p: [60.5, 130], toe: 180 }, lf: { p: [63, 130], toe: 180 } }, o);
   const quadProps = [{ k: 'mat', x: 34, w: 120 }, { k: 'pillow', x: 54, y: 134, w: 38, hh: 4 }];
   const bridge = { hip: [99.1, 110], t: 211, h: -31, c: 0, an: { p: [101, 131], b: -1 } };
+  const LIFT = [[[121, 101], [121, 88]]];
   const kneesSide = { lL: { j: [140, 130], p: [150, 131] }, lR: { j: [141, 121], p: [151, 125] } };
   const stand = o => Object.assign({ v: 'side', hip: [100, 83.4], t: 90, ln: { p: [100, 132] }, lf: { p: [104, 132] } }, o);
 
@@ -19,16 +21,16 @@
 
   /* ---------- warm up ---------- */
   ex('w-brace', {
-    slot: 'warm', place: 'w', pos: 1, name: 'Breathe and brace, sitting', tempo: [4, 5, 1], words: ['Breathe in', '', 'Breathe out, firm up'], dose: [[5, 0], [5, 0], [5, 0]],
+    breath: 1, slot: 'warm', place: 'w', pos: 1, name: 'Breathe and brace, sitting', tempo: [4, 5, 1], words: ['Breathe in', '', 'Breathe out, firm up'], dose: [[5, 0], [5, 0], [5, 0]],
     steps: ['Sit tall near the front of the chair, feet flat and a comfortable width apart.', 'Breathe in and let your belly and lower ribs widen.', 'Breathe out slowly and gently firm your whole middle, as if someone were about to nudge you. About a third of your full effort.'],
     cue: 'Firm all the way round. Keep breathing.', feel: 'A light, even tightening around your waist, front, sides and back.', watch: 'Do not suck your belly in or hold your breath.',
-    fig: { box: [40, 30, 130, 112], zone: 'belly', a: sit({ br: 3, t: 90, an: { p: [103, 90] } }), b: sit({ br: 0, t: 90, an: { p: [101, 90] } }), props: chair }
+    fig: { box: [40, 30, 130, 112], zone: 'belly', a: sit({ br: 0, t: 90, an: { p: [101, 90] } }), b: sit({ br: 3.4, t: 90, an: { p: [103.4, 90] } }), props: chair }
   });
   ex('h-brace', {
-    slot: 'warm', place: 'h', pos: 1, tags: ['supine'], name: 'Breathe and brace, lying', tempo: [4, 5, 1], words: ['Breathe in', '', 'Breathe out, firm up'], dose: [[5, 0], [5, 0], [5, 0]],
+    breath: 1, slot: 'warm', place: 'h', pos: 1, tags: ['supine'], name: 'Breathe and brace, lying', tempo: [4, 5, 1], words: ['Breathe in', '', 'Breathe out, firm up'], dose: [[5, 0], [5, 0], [5, 0]],
     steps: ['Lie on your back with your knees bent, feet flat and your head on a pillow.', 'Breathe in and let your belly and lower ribs widen.', 'Breathe out slowly and gently firm your whole middle. About a third of your full effort.'],
     cue: 'Firm all the way round. Keep breathing.', feel: 'A light, even tightening around your waist.', watch: 'Do not push your back hard into the floor or hold your breath.', size: 'If lying flat feels heavy on your breathing, prop your upper body on two or three pillows.',
-    fig: { box: [28, 62, 146, 80], zone: 'belly', a: sup({ br: 3, an: { p: [93, 112] } }), b: sup({ br: 0, an: { p: [93, 114] } }), props: [mat, pil] }
+    fig: { box: [28, 62, 146, 80], zone: 'belly', a: sup({ br: 0, an: { p: [93, 114] } }), b: sup({ br: 3.4, an: { p: [93, 111.6] } }), props: [mat, pil] }
   });
   ex('w-rock', {
     slot: 'warm', place: 'w', pos: 1, name: 'Pelvic rock, sitting', tempo: [2, 2, 0], words: ['Roll up tall', '', 'Roll back'], dose: [[8, 1], [8, 1], [8, 1]],
@@ -51,19 +53,19 @@
     fig: { box: [40, 30, 130, 112], zone: 'belly', a: sit({ t: 94, an: { p: [106, 99.5] } }), b: sit({ t: 88, an: { p: [109, 99.5] } }), props: chair, arrows: [[[134, 78], [134, 96]]] }
   });
   ex('w-front2', {
-    slot: 'front', lvl: 2, place: 'w', pos: 2, tags: ['hold', 'shoulder'], name: 'Wall plank', tempo: [3, 2, 5], words: ['Lean in', 'Hold', 'Push away'], dose: [[3, 8], [4, 10], [5, 10]],
+    st: 1, slot: 'front', lvl: 2, place: 'w', pos: 2, tags: ['hold', 'shoulder'], name: 'Wall plank', tempo: [3, 2, 5], words: ['Lean in', 'Hold', 'Push away'], dose: [[3, 8], [4, 10], [5, 10]],
     steps: ['Stand facing a wall. Put your forearms on it, elbows just below shoulder height.', 'Step your feet back until your body makes one straight, leaning line.', 'Brace and hold that line while you breathe. Walk your feet in to make it easier.'],
     cue: 'One straight line, ears to heels.', feel: 'Your belly and the fronts of your shoulders.', watch: 'Do not let your low back sag toward the wall.', size: 'Stand with your feet wider for a steadier base.',
     fig: { bad: { p: { hip: [122, 90], t: 74, c: 10 }, why: 'Back sagging' }, zone: 'belly', box: [60, 12, 130, 130], a: { v: 'side', hip: [106, 84.1], t: 78, an: { p: [138, 46] }, ln: { p: [96, 132] }, lf: { p: [95.5, 132] } }, b: { v: 'side', hip: [116.5, 87.5], t: 65.2, an: { p: [146, 45.5] }, ln: { p: [96, 132] }, lf: { p: [95.5, 132] } }, props: [{ k: 'wall', x: 149.5 }] }
   });
   ex('w-front3', {
-    slot: 'front', lvl: 3, place: 'w', pos: 3, tags: ['hold', 'shoulder', 'wrist'], name: 'Desk plank', tempo: [3, 3, 6], words: ['Move into line', 'Hold', 'Step in'], dose: [[3, 8], [4, 10], [5, 12]],
+    st: 1, slot: 'front', lvl: 3, place: 'w', pos: 3, tags: ['hold', 'shoulder', 'wrist'], name: 'Desk plank', tempo: [3, 3, 6], words: ['Move into line', 'Hold', 'Step in'], dose: [[3, 8], [4, 10], [5, 12]],
     steps: ['Put your hands on a heavy desk or counter that cannot slide, arms straight.', 'Walk your feet back until your body is one straight line.', 'Brace and hold, breathing out softly. Step in to rest.'],
     cue: 'Hips level with the line. Breathe.', feel: 'Your belly, front of hips and shoulders.', watch: 'Stop the hold when your hips start to drop.', size: 'A higher surface, such as a kitchen counter, makes this lighter.',
     fig: { bad: { p: { hip: [107, 99], t: 58, c: 11 }, why: 'Hips dropping' }, zone: 'belly', box: [50, 12, 150, 130], a: { v: 'side', hip: [87, 86], t: 20, h: 4, an: { p: [136, 95.5] }, ln: { p: [70, 131] }, lf: { p: [69, 131] } }, b: { v: 'side', hip: [101.5, 93.6], t: 50, h: 0, an: { p: [136, 95.5] }, ln: { p: [70, 131] }, lf: { p: [69, 131] } }, props: [{ k: 'desk', x: 131, y: 99, w: 62 }] }
   });
   ex('w-front4', {
-    slot: 'front', lvl: 4, place: 'w', pos: 3, sides: 2, tags: ['hold', 'shoulder', 'wrist', 'balance'], name: 'Desk plank with leg lift', tempo: [2, 2, 2], words: ['Lift one leg', 'Hold', 'Lower'], dose: [[4, 3], [5, 3], [6, 4]],
+    st: 1, slot: 'front', lvl: 4, place: 'w', pos: 3, sides: 2, tags: ['hold', 'shoulder', 'wrist', 'balance'], name: 'Desk plank with leg lift', tempo: [2, 2, 2], words: ['Lift one leg', 'Hold', 'Lower'], dose: [[4, 3], [5, 3], [6, 4]],
     steps: ['Get into the desk plank: hands on a heavy desk, body in one straight line.', 'Brace, then lift one straight leg a little way behind you.', 'Keep your hips level. Lower and repeat on the same side.'],
     cue: 'Hips stay level. Only the leg moves.', feel: 'Your belly and the buttock of the lifting leg.', watch: 'Do not let your back arch to get the leg higher.', size: 'A small lift is enough. Two inches counts.',
     fig: { bad: { p: { hip: [106, 98], t: 57, c: 11, ln: { p: [58, 101], toe: -10 } }, why: 'Back arching' }, zone: 'belly', box: [40, 12, 160, 130], a: { v: 'side', hip: [101.5, 93.6], t: 50, an: { p: [136, 95.5] }, ln: { p: [70, 131] }, lf: { p: [69, 131] } }, b: { v: 'side', hip: [101.5, 93.6], t: 50, an: { p: [136, 95.5] }, ln: { p: [60.5, 119], toe: -25 }, lf: { p: [69, 131] } }, props: [{ k: 'desk', x: 131, y: 99, w: 62 }] }
@@ -101,13 +103,13 @@
     fig: { box: [40, 30, 130, 112], bad: { p: { c: -10, h: -28 }, why: 'Back rounding' }, zone: 'back', a: sit({ t: 90, an: { p: [108, 99.5] } }), b: sit({ t: 64, h: 2, an: { p: [113, 100] } }), props: chair }
   });
   ex('w-back2', {
-    slot: 'back', lvl: 2, place: 'w', pos: 2, name: 'Hip hinge to the wall', tempo: [3, 3, 1], words: ['Push hips back', 'Hold', 'Stand tall'], dose: [[6, 1], [8, 2], [8, 3]],
+    st: 1, slot: 'back', lvl: 2, place: 'w', pos: 2, name: 'Hip hinge to the wall', tempo: [3, 3, 1], words: ['Push hips back', 'Hold', 'Stand tall'], dose: [[6, 1], [8, 2], [8, 3]],
     steps: ['Stand with your back to a wall, heels about a foot away from it, hands on your thighs.', 'Brace. Push your hips back to touch the wall, sliding your hands down your thighs.', 'Keep your back long and your knees soft. Stand up by pushing the floor away with your strong legs.'],
     cue: 'Hips go back, back stays long.', feel: 'Buttocks, backs of your thighs and the muscles along your spine.', watch: 'Do not bend at the waist. The fold is at your hips.', size: 'A wider stance gives your belly room.',
     fig: { bad: { p: { hip: [80, 87], t: 42, c: -11, h: -26 }, why: 'Bending at the waist' }, zone: 'back', box: [40, 12, 130, 130], a: { v: 'side', hip: [85, 84.5], t: 89, an: { p: [91, 82] }, ln: { p: [84, 132] }, lf: { p: [88, 132] } }, b: { v: 'side', hip: [74.5, 88], t: 45, h: 4, an: { p: [91, 95] }, ln: { p: [84, 132] }, lf: { p: [88, 132] } }, props: [{ k: 'wall', x: 62, s: 'l' }] }
   });
   ex('w-back3', {
-    slot: 'back', lvl: 3, place: 'w', pos: 3, sides: 2, tags: ['balance'], name: 'Leg reach at the desk', tempo: [2, 2, 1], words: ['Reach back', 'Hold', 'Lower'], dose: [[4, 3], [5, 4], [6, 5]],
+    st: 1, slot: 'back', lvl: 3, place: 'w', pos: 3, sides: 2, tags: ['balance'], name: 'Leg reach at the desk', tempo: [2, 2, 1], words: ['Reach back', 'Hold', 'Lower'], dose: [[4, 3], [5, 4], [6, 5]],
     steps: ['Lean on a heavy desk with straight arms, back long, feet under your hips.', 'Brace. Reach one leg straight back until your toes just leave the floor.', 'Hold without letting your pelvis twist, then lower.'],
     cue: 'Long leg, level hips.', feel: 'The buttock of the lifting leg and your low back muscles.', watch: 'Do not swing the leg or arch your back.', size: 'Keep a little more weight on your arms if balance is hard.',
     fig: { bad: { p: { c: 11, ln: { p: [50, 103], toe: -15 } }, why: 'Leg too high, back arching' }, zone: 'back', box: [40, 12, 150, 130], a: { v: 'side', hip: [92, 85], t: 48, h: 2, an: { p: [121, 92] }, ln: { p: [90, 132] }, lf: { p: [93, 132] } }, b: { v: 'side', hip: [92, 85], t: 46, h: 2, an: { p: [121, 92] }, ln: { p: [57, 118], toe: -48 }, lf: { p: [93, 132] } }, props: [{ k: 'desk', x: 116, y: 95.5, w: 68 }] }
@@ -145,13 +147,13 @@
 
   /* ---------- sides of the trunk ---------- */
   ex('w-side1', {
-    slot: 'side', lvl: 1, place: 'w', pos: 2, sides: 2, tags: ['hold'], name: 'Side press into the wall', tempo: [2, 1, 3], words: ['Press out', 'Hold', 'Ease off'], dose: [[3, 5], [4, 6], [4, 8]],
+    st: 1, slot: 'side', lvl: 1, place: 'w', pos: 2, sides: 2, tags: ['hold'], name: 'Side press into the wall', tempo: [2, 1, 3], words: ['Press out', 'Hold', 'Ease off'], dose: [[3, 5], [4, 6], [4, 8]],
     steps: ['Stand side-on to a wall, close to it, with your near elbow bent and your forearm pointing forward.', 'Stand tall, feet close together, and brace.', 'Press the forearm sideways into the wall. Your body does not move.'],
     cue: 'Press, and stay perfectly upright.', feel: 'Your waist on both sides.', watch: 'Do not lean or shrug into the wall.',
     fig: { zone: 'side', zside: 1, box: [50, 12, 130, 130], a: { v: 'front', hip: [120, 84], t: 90, aL: { p: [103, 80], b: -1 }, aR: { j: [138, 67], p: [137, 74] }, lL: { p: [114, 132] }, lR: { p: [126, 132] } }, b: { v: 'front', hip: [120, 84], t: 90, aL: { p: [103, 80], b: -1 }, aR: { j: [142, 66], p: [142.5, 75] }, lL: { p: [114, 132] }, lR: { p: [126, 132] } }, props: [{ k: 'wall', x: 145 }], arrows: [[[153, 70], [169, 70]]] }
   });
   ex('w-side2', {
-    slot: 'side', lvl: 2, place: 'w', pos: 2, sides: 2, tags: ['hold', 'shoulder'], name: 'Wall side plank', tempo: [3, 2, 4], words: ['Lean in', 'Hold', 'Push away'], dose: [[2, 6], [3, 8], [3, 10]],
+    st: 1, slot: 'side', lvl: 2, place: 'w', pos: 2, sides: 2, tags: ['hold', 'shoulder'], name: 'Wall side plank', tempo: [3, 2, 4], words: ['Lean in', 'Hold', 'Push away'], dose: [[2, 6], [3, 8], [3, 10]],
     steps: ['Stand side-on to a wall with your forearm on it, elbow just below shoulder height.', 'Step both feet away from the wall, side by side, so that you lean in one straight line.', 'Brace and hold, then push yourself upright. Step closer to make it easier.'],
     cue: 'Hips in line. Do not sag to the wall.', feel: 'The side of your waist nearest the wall.', watch: 'Stop if the shoulder pinches, and use the side press instead.',
     fig: { bad: { p: { hip: [129, 89], t: 86 }, why: 'Hips sagging to the wall' }, zone: 'side', zside: 1, box: [60, 12, 130, 130], a: { v: 'front', hip: [112, 86], t: 81, aL: { p: [94, 84], b: -1 }, aR: { j: [145, 63], p: [149, 50] }, lL: { p: [101, 132] }, lR: { p: [112, 132] } }, b: { v: 'front', hip: [119.5, 88], t: 71, aL: { p: [104, 84], b: -1 }, aR: { j: [154, 66], p: [154, 51] }, lL: { p: [101, 132] }, lR: { p: [112, 132] } }, props: [{ k: 'wall', x: 158 }] }
@@ -178,19 +180,19 @@
     slot: 'side', lvl: 2, place: 'h', pos: 2, sides: 2, tags: ['sidelie', 'prop', 'shoulder', 'floor'], name: 'Low side lift, with help', tempo: [2, 2, 3], words: ['Lift your hip', 'Hold', 'Lower'], dose: [[3, 3], [4, 4], [5, 5]],
     steps: ['Lie on your side, propped on your forearm, elbow under your shoulder, knees bent.', 'Put your top hand on the floor in front of you to share the load.', 'Brace and lift your hip just off the floor. Knees stay down.'],
     cue: 'Push the floor away. Just clear the floor.', feel: 'The side of your waist nearest the floor.', watch: 'Stop if your shoulder hurts, and use the wall version.', size: 'Pushing hard with your top hand is fine. Use those arms.',
-    fig: { zone: 'side', zside: -1, box: [48, 62, 136, 80], a: { v: 'front', hip: [117, 124], t: 148, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [104, 117], p: [103, 132] }, ...kneesSide }, b: { v: 'front', hip: [117, 120.5], t: 155, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [103, 115], p: [103, 132] }, ...kneesSide }, props: [{ k: 'mat', x: 60, w: 110 }] }
+    fig: { zone: 'side', zside: -1, box: [56, 74, 116, 68], bad: { p: { hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [104, 117], p: [103, 132] } }, why: 'Hips still on the floor' }, a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [106, 117], p: [103, 132] }, ...kneesSide }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { j: [107, 115], p: [103, 132] }, ...kneesSide }, props: [{ k: 'mat', x: 60, w: 108 }], arrows: LIFT }
   });
   ex('h-side3', {
     slot: 'side', lvl: 3, place: 'h', pos: 2, sides: 2, tags: ['hold', 'sidelie', 'prop', 'shoulder', 'floor'], name: 'Side plank from the knees', tempo: [2, 2, 5], words: ['Lift', 'Hold', 'Lower'], dose: [[3, 6], [3, 8], [4, 10]],
     steps: ['Lie on your side, propped on your forearm, elbow under your shoulder, knees bent and feet behind you.', 'Brace and lift your hips until knees, hips and shoulders make one line.', 'Hold and breathe, then lower slowly.'],
     cue: 'Hips forward and up. Breathe.', feel: 'The side of your waist nearest the floor.', watch: 'Lower when your hips start to dip.', size: 'Put your top hand on the floor if the shoulder gets tired first.',
-    fig: { bad: { p: { hip: [117, 124], t: 148 }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [48, 62, 136, 80], a: { v: 'front', hip: [117, 124], t: 148, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 112], b: 1 }, ...kneesSide }, b: { v: 'front', hip: [117, 118.4], t: 158, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 106], b: 1 }, ...kneesSide }, props: [{ k: 'mat', x: 60, w: 110 }] }
+    fig: { bad: { p: { hip: [117, 124], t: 152, bw: -3 }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [56, 74, 116, 68], a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 114], b: 1 }, ...kneesSide }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 104], b: 1 }, ...kneesSide }, props: [{ k: 'mat', x: 60, w: 108 }], arrows: LIFT }
   });
   ex('h-side4', {
     slot: 'side', lvl: 4, place: 'h', pos: 2, sides: 2, tags: ['hold', 'sidelie', 'prop', 'shoulder', 'floor'], name: 'Side plank, top leg long', tempo: [2, 2, 6], words: ['Lift', 'Hold', 'Lower'], dose: [[3, 6], [3, 8], [4, 10]],
     steps: ['Set up the side plank from your knees, then straighten your top leg with its foot on the floor.', 'Brace and lift your hips into one line.', 'Hold and breathe, then lower slowly.'],
     cue: 'Push through the long leg and the forearm.', feel: 'Your waist and the outside of your hips.', watch: 'Go back to both knees if your hips dip.',
-    fig: { bad: { p: { hip: [117, 124], t: 148 }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [48, 62, 136, 80], a: { v: 'front', hip: [117, 124], t: 148, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 112], b: 1 }, lL: kneesSide.lL, lR: { p: [165, 130] } }, b: { v: 'front', hip: [117, 118.4], t: 158, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 106], b: 1 }, lL: kneesSide.lL, lR: { p: [165, 130] } }, props: [{ k: 'mat', x: 60, w: 120 }] }
+    fig: { bad: { p: { hip: [117, 124], t: 152, bw: -3 }, why: 'Hips dipping' }, zone: 'side', zside: -1, box: [56, 72, 126, 70], a: { v: 'front', hip: [117, 126], t: 150, bw: -2.5, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 114], b: 1 }, lL: kneesSide.lL, lR: { p: [165, 130] } }, b: { v: 'front', hip: [117, 116.4], t: 160, aL: { j: [84, 131.5], p: [92, 132.5] }, aR: { p: [112, 104], b: 1 }, lL: kneesSide.lL, lR: { p: [165, 130] } }, props: [{ k: 'mat', x: 60, w: 118 }], arrows: LIFT }
   });
 
   /* ---------- hips and legs ---------- */
@@ -199,13 +201,13 @@
     slot: 'hips', lvl: 1, place: 'w', pos: 1, name: 'Sit to stand, hands helping', tempo: [2, 3, 1], words: ['Stand up', 'Tall', 'Sit slowly'], dose: [[5, 1], [6, 1], [8, 1]],
     steps: ['Use a firm chair that cannot roll. Sit near the front, feet under your knees, hands on your thighs.', 'Lean forward from your hips, brace, and stand up, pushing with your legs and hands.', 'Sit down slowly and quietly.'],
     cue: 'Nose over toes, then stand.', feel: 'Thighs and buttocks. Your middle stays firm.', watch: 'Do not drop into the chair.', size: 'Feet a little wider than your hips, toes slightly out.',
-    fig: { box: [40, 24, 136, 118], bad: { p: { hip: [96, 97], t: 52, c: -11, h: -26, an: { p: [115, 98] } }, why: 'Back rounding' }, zone: 'hip', a: { v: 'side', hip: [90, 104], t: 62, an: { p: [113, 98] }, ...sts }, b: { v: 'side', hip: [107, 83.4], t: 89, an: { p: [113, 83] }, ...sts }, props: chair }
+    fig: { box: [40, 24, 136, 118], bad: { from: { t: 62, c: 1, h: 2 }, p: { hip: [96, 97], t: 52, c: -11, h: -26, an: { p: [115, 98] } }, why: 'Back rounding' }, zone: 'hip', a: { v: 'side', hip: [90, 104], t: 62, an: { p: [113, 98] }, ...sts }, b: { v: 'side', hip: [107, 83.4], t: 89, an: { p: [113, 83] }, ...sts }, props: chair }
   });
   ex('w-hips2', {
     slot: 'hips', lvl: 2, place: 'w', pos: 1, name: 'Sit to stand, arms crossed', tempo: [2, 3, 1], words: ['Stand up', 'Tall', 'Sit slowly'], dose: [[5, 1], [7, 1], [9, 1]],
     steps: ['Use a firm chair that cannot roll. Sit near the front, arms crossed on your chest.', 'Lean forward from your hips, brace, and stand up.', 'Sit down slowly, taking a full three seconds.'],
     cue: 'Push the floor away. Slow on the way down.', feel: 'Thighs and buttocks.', watch: 'Keep your knees in line with your toes.', size: 'Feet a little wider than your hips.',
-    fig: { box: [40, 24, 136, 118], bad: { p: { hip: [96, 97], t: 52, c: -11, h: -26 }, why: 'Back rounding' }, zone: 'hip', a: { v: 'side', hip: [90, 104], t: 62, an: { r: [10, -7] }, ...sts }, b: { v: 'side', hip: [107, 83.4], t: 89, an: { r: [10, -7] }, ...sts }, props: chair }
+    fig: { box: [40, 24, 136, 118], bad: { from: { t: 62, c: 1, h: 2 }, p: { hip: [96, 97], t: 52, c: -11, h: -26 }, why: 'Back rounding' }, zone: 'hip', a: { v: 'side', hip: [90, 104], t: 62, an: { r: [10, -7] }, ...sts }, b: { v: 'side', hip: [107, 83.4], t: 89, an: { r: [10, -7] }, ...sts }, props: chair }
   });
   ex('w-hips3', {
     slot: 'hips', lvl: 3, place: 'w', pos: 4, name: 'Chair hover', tempo: [4, 2, 1], words: ['Lower slowly', 'Hover', 'Stand tall'], dose: [[5, 2], [6, 3], [8, 3]],
@@ -217,7 +219,7 @@
     slot: 'hips', lvl: 4, place: 'w', pos: 4, tags: ['weight'], kit: 'bag', name: 'Sit to stand with a weight', tempo: [2, 3, 1], words: ['Stand up', 'Tall', 'Sit slowly'], dose: [[6, 1], [8, 1], [10, 1]],
     steps: ['Hug a heavy book or a full water bottle to your chest. Start with 2 to 3 kg.', 'Brace, lean forward from your hips and stand up.', 'Sit down slowly, taking a full three seconds.'],
     cue: 'Weight close to you. Stand with your legs.', feel: 'Thighs, buttocks and your whole middle.', watch: 'Put the weight down if your back rounds.', size: 'Feet a little wider than your hips.',
-    fig: { box: [40, 24, 136, 118], bad: { p: { hip: [96, 97], t: 52, c: -11, h: -26 }, why: 'Back rounding' }, zone: 'hip', hold: 'box', a: { v: 'side', hip: [90, 104], t: 62, an: { r: [14, -10] }, ...sts }, b: { v: 'side', hip: [107, 83.4], t: 89, an: { r: [14, -10] }, ...sts }, props: chair }
+    fig: { box: [40, 24, 136, 118], bad: { from: { t: 62, c: 1, h: 2 }, p: { hip: [96, 97], t: 52, c: -11, h: -26 }, why: 'Back rounding' }, zone: 'hip', hold: 'box', a: { v: 'side', hip: [90, 104], t: 62, an: { r: [14, -10] }, ...sts }, b: { v: 'side', hip: [107, 83.4], t: 89, an: { r: [14, -10] }, ...sts }, props: chair }
   });
   ex('h-hips1', {
     slot: 'hips', lvl: 1, place: 'h', pos: 1, tags: ['supine'], name: 'Small bridge', tempo: [2, 3, 1], words: ['Lift', 'Hold', 'Lower'], dose: [[6, 2], [8, 3], [8, 4]],
@@ -252,7 +254,7 @@
     fig: { box: [40, 30, 130, 112], bad: { p: { t: 95, c: 10, h: 12 }, why: 'Back arching' }, zone: 'shoulder', a: sit({ t: 86, c: -4, h: -24, an: { p: [109, 99.5] } }), b: sit({ t: 91, c: 2, h: 2, an: { p: [104, 98.5] } }), props: chair }
   });
   ex('post2', {
-    slot: 'post', lvl: 2, place: 'both', pos: 4, tags: ['over'], name: 'Wall slide', tempo: [3, 3, 1], words: ['Slide up', 'Pause', 'Slide down'], dose: [[6, 1], [8, 1], [8, 2]],
+    st: 1, slot: 'post', lvl: 2, place: 'both', pos: 4, tags: ['over'], name: 'Wall slide', tempo: [3, 3, 1], words: ['Slide up', 'Pause', 'Slide down'], dose: [[6, 1], [8, 1], [8, 2]],
     steps: ['Stand with your back against a wall, feet a small step forward, arms bent and resting against it.', 'Brace so that your low back stays quiet.', 'Slide your arms up as far as is comfortable, then down.'],
     cue: 'Ribs down. Only as high as is easy.', feel: 'Your upper back and the backs of your shoulders.', watch: 'Stay below any height that pinches your shoulder.', size: 'Your arms do not have to touch the wall.',
     fig: { zone: 'shoulder', armsBehind: true, box: [45, 12, 130, 130], a: { v: 'front', hip: [110, 84], t: 90, aL: { p: [84, 45], b: -1 }, aR: { p: [136, 45] }, lL: { p: [103, 132] }, lR: { p: [117, 132] } }, b: { v: 'front', hip: [110, 84], t: 90, aL: { p: [87, 24], b: -1 }, aR: { p: [133, 24] }, lL: { p: [103, 132] }, lR: { p: [117, 132] } }, props: [{ k: 'backwall', x: 58, w: 104 }] }
@@ -270,9 +272,49 @@
     fig: { bad: { p: { t: 99, c: 9 }, why: 'Leaning back' }, zone: 'belly', hold: 'box', box: [45, 12, 130, 130], a: stand({ an: { r: [13, -10] } }), b: stand({ an: { r: [30.5, -8] } }) }
   });
 
+  /* ---------- loosening: no steps, the app takes the one that was done longest ago ----------
+     'end' marks a move toward the end of what the back can do. It is left out with osteoporosis or pain past the knee. */
+  ex('w-loose1', {
+    st: 1, slot: 'loose', place: 'w', pos: 3, tags: ['shoulder'], name: 'Long back at the desk', tempo: [3, 3, 1], words: ['Hips back', 'Breathe', 'Come in'], dose: [[3, 5], [4, 5], [4, 8]],
+    steps: ['Put your hands on a heavy desk or counter that cannot slide, feet under your hips.', 'Push your hips back and let your chest sink between your arms, knees soft.', 'Breathe out slowly, then walk your hips back in.'],
+    cue: 'Hips go back. Chest sinks. Breathe.', feel: 'A long, easy pull from your shoulders to your hips.', watch: 'Stay where it is comfortable. No bouncing.', size: 'A higher surface, such as a kitchen counter, makes it gentler.',
+    fig: { bad: { p: { hip: [64, 86], t: 14, c: -12, h: -24 }, why: 'Back rounding' }, zone: 'back', box: [30, 24, 150, 118], a: { v: 'side', hip: [77, 84], t: 33, h: 4, an: { p: [122, 92] }, ln: { p: [70, 132] }, lf: { p: [73, 132] } }, b: { v: 'side', hip: [61, 84.8], t: -5, c: 2.5, h: 6, an: { p: [122, 92] }, ln: { p: [70, 132] }, lf: { p: [73, 132] } }, props: [{ k: 'desk', x: 116, y: 95.5, w: 60 }] }
+  });
+  ex('w-loose2', {
+    st: 1, slot: 'loose', place: 'w', pos: 4, tags: ['end', 'balance'], name: 'Standing back bend', tempo: [3, 2, 1], words: ['Lean back', 'Breathe', 'Stand tall'], dose: [[5, 1], [6, 1], [8, 1]],
+    steps: ['Stand tall, feet hip-width apart, hands on the back of your hips.', 'Let your hips come a little forward and lean your upper back over your hands.', 'Breathe out, then stand tall again. Small and easy.'],
+    cue: 'Small and easy. Hands hold you up.', feel: 'Your low back closing gently, and the front of your hips opening.', watch: 'Stop if pain or tingling goes down a leg. Keep your knees straight.', size: 'Stand with a counter behind you for support.',
+    fig: { bad: { p: { hip: [108, 85], t: 122, c: 12, h: 30, an: { r: [-9, -23], b: -1 } }, why: 'Too far, head dropped' }, zone: 'back', box: [38, 12, 130, 130], a: stand({ h: 0, an: { r: [-8, -25], b: -1 } }), b: stand({ hip: [105, 83.8], t: 106, c: 7, h: 10, an: { r: [-8, -24.5], b: -1 } }) }
+  });
+  ex('w-loose3', {
+    st: 1, quick: 1, slot: 'loose', place: 'w', pos: 2, loop: 1.9, tags: ['balance'], name: 'March on the spot', tempo: [1, 1, 1], words: ['Stand tall', 'March', 'Stop'], dose: [[1, 20], [1, 25], [1, 30]],
+    steps: ['Stand tall near a wall or desk.', 'March on the spot and let your arms swing.', 'Land softly and keep breathing.'],
+    cue: 'Tall and light. Let your arms swing.', feel: 'Warmer legs and hips. Your middle holds you tall.', watch: 'Touch the wall if you wobble.', size: 'Lifting your foot an inch is enough.',
+    fig: { march: true, zone: 'belly', box: [40, 12, 130, 130], a: stand({ an: { r: [-8, -28] }, af: { r: [12, -25] }, ln: { p: [106, 113], toe: -12 }, lf: { p: [103, 132] } }), b: stand({ an: { r: [12, -25] }, af: { r: [-8, -28] }, ln: { p: [100, 132] }, lf: { p: [109, 113], toe: -12 } }) }
+  });
+  ex('h-loose1', {
+    slot: 'loose', place: 'h', pos: 1, sides: 2, tags: ['supine', 'end'], name: 'One knee to your chest', tempo: [3, 3, 1], words: ['Bring your knee in', 'Breathe', 'Let it down'], dose: [[2, 8], [2, 10], [3, 10]],
+    steps: ['Lie on your back, knees bent, feet flat.', 'Bring one knee toward you and hold it with both hands, behind the thigh or on the shin.', 'Breathe and let your low back settle into the floor. Put the foot down, then do the same on the other side.'],
+    cue: 'Let your back get heavy. Breathe.', feel: 'An easy stretch in your buttock and low back.', watch: 'Do not pull hard or lift your head.', size: 'Bring the knee a little out to the side to make room for your belly. A towel behind the thigh helps you reach.',
+    fig: { bad: { p: { h: -40, c: -6 }, why: 'Pulling hard, head up' }, zone: 'back', box: [28, 62, 146, 80], a: sup({ an: { p: [101, 123.5], b: -1 } }), b: sup({ c: 0, an: { p: [91, 108], b: -1 }, ln: { p: [111, 101], toe: 20 } }), props: [mat, pil] }
+  });
+  ex('h-loose2', {
+    slot: 'loose', place: 'h', pos: 3, tags: ['kneel', 'floor', 'wrist', 'end'], name: 'Cat and camel', tempo: [3, 3, 0], words: ['Round up', '', 'Let it sink'], dose: [[6, 1], [8, 1], [8, 2]],
+    steps: ['Kneel on a folded towel, hands under your shoulders, knees under your hips.', 'Breathe out and round your back up like a cat.', 'Breathe in and let your belly sink gently. Keep moving between the two.'],
+    cue: 'Slow and smooth. Both ways.', feel: 'Your whole back loosening as it moves.', watch: 'Stay in the easy middle. Do not push into either end.', size: 'Rest on your fists or forearms if your wrists complain.',
+    fig: { zone: 'back', box: [18, 62, 146, 80], a: quad({ c: 8, h: 14 }), b: quad({ c: -13, h: -26, t: 5.6 }), props: quadProps }
+  });
+  ex('walk', {
+    slot: 'walk', place: 'both', pos: 9, loop: 1.15, tags: ['balance'], name: 'Walk', tempo: [1, 1, 1], words: ['', '', ''], dose: [[1, 300], [1, 600], [1, 1800]],
+    steps: ['Walk anywhere, at a pace where you can still talk.', 'Stand tall and let your arms swing.', 'The app starts you at 5 minutes and adds 2 when it goes well.'],
+    cue: 'Tall and easy. You can still talk.', feel: 'Your whole body, warm and loose.', watch: 'Sit down and rest if your legs go numb, heavy or weak. If that keeps happening, have it examined.', size: 'Two short walks are as welcome as one long one.',
+    fig: { gait: true, zone: 'belly', box: [35, 12, 130, 130], a: Fig.gait(0), b: Fig.gait(.5) }
+  });
+
   const SLOTS = {
     warm: { name: 'Warm up' }, front: { name: 'Front of your trunk' }, back: { name: 'Back of your trunk' },
-    side: { name: 'Sides of your trunk' }, hips: { name: 'Hips and legs' }, post: { name: 'Upper back and posture' }
+    side: { name: 'Sides of your trunk' }, hips: { name: 'Hips and legs' }, post: { name: 'Upper back and posture' },
+    loose: { name: 'Loosening' }, walk: { name: 'Walking' }
   };
   const at = (slot, place, lvl) => slot === 'post' ? E['post' + lvl] : E[`${place}-${slot}${lvl}`];
   root.EX = { E, SLOTS, at };

@@ -85,7 +85,7 @@
       const sw = 10, hw = 5.6, R = add(chest, fr, sw), Lf = add(chest, fr, -sw), HR = add(hip, fr, hw), HL = add(hip, fr, -hw);
       kf = leg(part, HL, P.lL, false, true);
       kn = leg(part, HR, P.lR, false, true);
-      const F = (s, w) => add(add(hip, t, s), fr, w);
+      const F = (s, w) => add(add(hip, t, s), fr, w + (s > 0 && s < L.trunk ? Math.sin(Math.PI * s / L.trunk) * (P.bw || 0) : 0));   // bw: the trunk bends sideways
       const body = blob([F(37, -3.5), F(34.5, -8), F(29, -9.8), F(22, -9.6), F(12, -8.6), F(0, -10.6), F(0, 10.6), F(12, 8.6), F(22, 9.6), F(29, 9.8), F(34.5, 8), F(37, 3.5)]);
       const hips = blob([F(6, -8.6), F(0, -11), F(-7, -11), F(-9, 0), F(-7, 11), F(0, 11), F(6, 8.6)]);
       part('skin', muscle(chest, head, [[-0.1, 6, 6], [0.3, 4, 4], [0.8, 3.6, 3.6]], 1));
@@ -140,35 +140,48 @@
     const [p, q] = a, d = Math.hypot(q[0] - p[0], q[1] - p[1]), u = [(q[0] - p[0]) / d, (q[1] - p[1]) / d], w = [-u[1], u[0]], b = add(q, u, -5);
     return `<path class="arrow" d="M${pt(p)}L${pt(add(q, u, -3))}"/><path class="arrow-head" d="M${pt(q)}L${pt(add(b, w, 3.6))}L${pt(add(b, w, -3.6))}Z"/>`;
   };
+  /* one walking cycle, p from 0 to 1: each foot rolls back on the floor, then swings forward above it */
+  function gait(p) {
+    const foot = q => { q = (q % 1 + 1) % 1; if (q < .6) { const k = q / .6; return { p: [100 + lerp(13, -14, k), 132 - (k > .8 ? (k - .8) * 12 : 0)], toe: k < .12 ? 14 * (1 - k / .12) : k > .7 ? -42 * (k - .7) / .3 : 0 }; }
+      const k = (q - .6) / .4; return { p: [100 + lerp(-14, 13, ease(k)), 132 - 2.4 * (1 - k) - 6 * Math.sin(Math.PI * k)], toe: lerp(-42, 14, ease(k)) }; };
+    const sw = Math.cos(p * Math.PI * 2), hand = d => ({ r: [1 + 10 * d, -29 + 2.4 * Math.abs(d) + (d > 0 ? 2 * d : 0)] });
+    return { v: 'side', hip: [100, 84.6 - .9 * Math.cos(p * Math.PI * 4 + Math.PI)], t: 88, c: 1, h: 0, ln: foot(p), lf: foot(p + .5), an: hand(-sw), af: hand(sw) };
+  }
+  /* missing numbers are filled in, so that moving between two poses never jumps */
+  const whole = P => { const o = Object.assign({ h: 0, br: 0, bw: 0 }, P); if (o.c == null) o.c = 1; if (o.v !== 'front' && !o.af) o.af = o.an; if (o.v !== 'front' && !o.lf) o.lf = o.ln; return o; };
   const ease = k => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
 
   /* a figure that can be set to any point between start (0) and end (1) */
   class Figure {
     constructor(host, ex, opt) {
       this.opt = opt || {}; const o = this.opt, src = ex.fig;
-      const f = this.f = o.bad ? Object.assign({}, src, { a: Object.assign({}, src.b, src.bad.p, { v: src.a.v }), b: Object.assign({}, src.b, src.bad.p), arrows: null }) : src;
-      const box = f.box || [10, 12, 200, 130], s0 = solve(Object.assign({}, f.a, { zone: f.zone, zside: f.zside, armsBehind: f.armsBehind }));
-      host.innerHTML = `<svg class="fig" viewBox="${box.join(' ')}" role="img" aria-label="${ex.name}${o.bad ? ', the wrong way: ' + src.bad.why : ''}">` +
+      const f = this.f = Object.assign({}, src, o.bad ? { arrows: null } : null);
+      if (o.bad) { f.a = Object.assign({}, src.b, src.bad.from ? src.bad.p : null, src.bad.from, { v: src.a.v }); f.b = Object.assign({}, src.b, src.bad.p, { v: src.a.v }); }   // from the right way into the mistake
+      f.a = whole(f.a); f.b = whole(f.b);
+      const box = f.box || [10, 12, 200, 130], s0 = solve(Object.assign({}, o.bad ? f.b : f.a, { zone: f.zone, zside: f.zside, armsBehind: f.armsBehind }));
+      host.innerHTML = `<svg class="fig" viewBox="${box.join(' ')}" role="img" aria-label="${ex.name}${o.bad ? o.right ? ', the right way' : ', the wrong way: ' + src.bad.why : ''}">` +
         `<g ${o.flip ? `transform="translate(${2 * box[0] + box[2]} 0) scale(-1 1)"` : ''}>` +
         `<path class="floor" d="M-60 ${FLOOR}H300"/>${(f.props || []).map(prop).join('')}` +
         `<g class="body">${s0.parts.map(p => `<path class="${p.c}"/>`).join('')}<path class="hold-thing"/><path class="zone"/></g>` +
         `${(f.arrows || []).map(arrow).join('')}${o.bad ? `<circle class="warn" cx="${n(s0.warn[0])}" cy="${n(s0.warn[1])}" r="17"/>` : ''}</g></svg>`;
       this.svg = host.firstElementChild;
       this.paths = [...this.svg.querySelectorAll('.body > path')];
-      this.zone = this.paths.pop(); this.thing = this.paths.pop();
+      this.zone = this.paths.pop(); this.thing = this.paths.pop(); this.warn = this.svg.querySelector('.warn');
       this.set(o.k == null ? 1 : o.k, 1);
     }
-    set(k, glow) {
-      const f = this.f, P = mix(f.a, f.b, k);
+    /* k: how far into the move. glow: how lit the working muscle is. pulse: thicker for a moment as it lights up */
+    set(k, glow, pulse) {
+      if (this.warn) this.warn.style.opacity = ease(k * 2.5 - 1.5);                                      // the red ring comes with the mistake
+      const f = this.f, P = f.gait ? gait(k) : mix(f.a, f.b, k);
       P.v = f.a.v; P.zone = f.zone; P.zside = f.zside; P.armsBehind = f.armsBehind;
       if (f.march) { P.ln = mix(f.a.ln, f.b.ln, ease(k * 2)); P.lf = mix(f.a.lf, f.b.lf, ease(k * 2 - 1)); }   // one foot is always down
       const s = solve(P);
       for (let i = 0; i < this.paths.length; i++) this.paths[i].setAttribute('d', s.parts[i].d);
       this.zone.setAttribute('d', s.zone);
-      this.zone.style.opacity = glow == null ? k : glow;
+      this.zone.style.opacity = glow == null ? k : glow; this.zone.style.strokeWidth = 4 + 3 * (pulse || 0);
       if (f.hold) { this.thing.setAttribute('d', f.hold === 'box' ? boxPath(s.near) : bagPath(s.near)); this.thing.classList.toggle('bag', f.hold !== 'box'); }
       this.solved = s;
     }
   }
-  root.Fig = { Figure, solve, mix, ease, FLOOR, L };
+  root.Fig = { Figure, solve, mix, ease, gait, whole, FLOOR, L };
 })(typeof window === 'undefined' ? globalThis : window);
