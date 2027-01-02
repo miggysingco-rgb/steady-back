@@ -188,3 +188,4 @@ html.big .done .tick{width:4rem;height:4rem}html.big .done .tick .ic{width:2.5re
 @media (orientation:portrait) and (max-height:600px){.done .stairs{height:4rem;min-height:4rem!important}html.big .done .col,html.big .done{gap:.35rem}html.big .done p{font-size:.95rem}html.big .done .quiet,html.big .done .primary{min-height:2.5rem}}
 @media (orientation:landscape) and (max-height:32rem){.home .progress-link{min-height:2.4rem}}
 @media (orientation:landscape) and (max-height:350px){.home .start,html.big .home .start{min-height:3rem}.home .text,html.big .home .text{min-height:2.35rem}.home .bar{min-height:2.4rem}html.big .home .quiet,html.big .home .seg button{min-height:2.2rem}html.big .home .anywhere{min-height:2.6rem}}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.45rem}.voices span{min-width:0}

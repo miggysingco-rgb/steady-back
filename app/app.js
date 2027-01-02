@@ -139,11 +139,28 @@
     <div class="stack end">${nowk ? '' : '<button class="quiet" data-act="cleared">I\u2019ve been examined and may exercise</button>'}<button class="text" data-act="recheck">I chose the wrong answer</button><button class="text" data-go="more">More</button></div></section>`; };
 
   /* ---------- a session ---------- */
-  let audio = null, lock = null, voices = [];
-  const readVoices = () => { try { voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && v.localService !== false); } catch (_) { voices = []; } };
-  if (window.speechSynthesis) { readVoices(); try { speechSynthesis.addEventListener('voiceschanged', readVoices); } catch (_) { /* older phones */ } }
+  let audio = null, lock = null, voices = [], spoken = null;
+  /* Clear, gentle voices a phone may have built in, softest first, and where they sound from. The first one found is used; More, Look and sound offers the first five. */
+  const GENTLE = { Ava: 'American', Zoe: 'American', Allison: 'American', Samantha: 'American', Moira: 'Irish', Karen: 'Australian', Tessa: 'South African', Serena: 'British', Daniel: 'British', Kate: 'British', Stephanie: 'British', Martha: 'British', Nicky: 'American', Catherine: 'Australian', Fiona: 'Scottish', Matilda: 'Australian' };
+  /* joke voices and robotic ones, which iPhones list next to the good ones */
+  const ROUGH = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|hysterical|organ|superstar|princess|trinoids|whisper|wobble|deranged|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|fred|junior|kathy|ralph|espeak)\b/i;
+  const plain = v => String(v.name || '').replace(/\s*\(.*$/, '').trim(), grade = v => (t => /premium/i.test(t) ? 2 : /enhanced/i.test(t) ? 1 : 0)(v.name + ' ' + v.voiceURI);
+  function readVoices() {
+    let all = []; try { all = [...speechSynthesis.getVoices()].filter(v => /^en/i.test(v.lang) && v.localService !== false); } catch (_) { /* no voices */ }
+    const good = Object.keys(GENTLE).map(n => all.filter(v => plain(v) === n).sort((a, b) => grade(b) - grade(a))[0]).filter(Boolean);      // phones may list one voice twice
+    const rest = all.filter(v => !ROUGH.test(plain(v)) && !/eloquence|speech\.synthesis\.voice/i.test(v.voiceURI || '')).sort((a, b) => /US$/i.test(b.lang) - /US$/i.test(a.lang));
+    voices = (good.length ? good : rest.filter((v, i) => rest.findIndex(x => plain(x) === plain(v)) === i)).slice(0, 5);
+  }
+  const voice = () => voices.find(v => plain(v) === D.set.vname) || voices[0];
+  if (window.speechSynthesis) { readVoices(); try { speechSynthesis.addEventListener('voiceschanged', () => { const n = voices.length; readVoices(); if (view === 'more' && n !== voices.length) go('more', true); }); } catch (_) { /* older phones */ } }
   const where = () => S ? S.pl : D.set.place, talking = () => !!window.speechSynthesis && D.set.voice[where()];
-  function speak(t, cut) { if (!t || !talking()) return; try { if (cut) speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; if (voices[0]) u.voice = voices[0]; u.rate = .95; speechSynthesis.speak(u); } catch (_) { /* no voice on this phone */ } }
+  function say(t, cut) {                                             // a little slower and lighter than the phone's own pace
+    try {
+      const sy = speechSynthesis; if (!voices.length) readVoices(); if (cut && (sy.speaking || sy.pending)) sy.cancel(); if (sy.paused) sy.resume();
+      const u = spoken = new SpeechSynthesisUtterance(t), v = voice(); u.lang = v ? v.lang.replace('_', '-') : 'en-US'; if (v) u.voice = v; u.rate = .9; u.pitch = 1.05; sy.speak(u);
+    } catch (_) { /* no voice on this phone */ }
+  }
+  const speak = (t, cut) => { if (t && talking()) say(t, cut); };
   function tone(f, len = .14, vol = .12) { if (!D.set.sound || !audio) return; try { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len); } catch (_) { /* silent */ } }
   async function awake(on) { try { if (on && navigator.wakeLock && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } else if (!on && lock) { await lock.release(); lock = null; } } catch (_) { lock = null; } }
 
@@ -298,8 +315,9 @@
   /* ---------- the quiet place ---------- */
   const row = (go, i, t, s) => `<button class="item" data-go="${go}">${ic(i)}<span>${t}${s ? `<small>${s}</small>` : ''}</span></button>`;
   const sw = (act, t, on) => `<button class="tickrow" data-act="${act}" aria-pressed="${!!on}"><i>${ic('check')}</i>${t}</button>`;
+  const voicePick = () => voices.length < 2 || !(D.set.voice.w || D.set.voice.h) ? '' : `<h3>Which voice</h3><div class="voices" role="group" aria-label="Which voice">${voices.map(v => { const n = esc(plain(v)); return `<button class="tickrow" data-act="vname" data-v="${n}" aria-pressed="${v === voice()}"><i>${ic('check')}</i><span>${n}${GENTLE[plain(v)] ? `<small>${GENTLE[plain(v)]}</small>` : ''}</span></button>`; }).join('')}</div><p class="small">Tap one to hear it. No sound? Turn the volume up and silent mode off.</p>`;
   P.more = () => `<section class="col">${top('More')}${D.role === 'do' ? row('progress', 'chart', 'Progress') + row('moves', 'play', 'All exercises') + row('plan', 'list', 'The plan and its sources') + row('share', 'link', 'Sharing', D.share && D.share.on ? 'On' : 'Off') : row('plan', 'list', 'The plan and its sources') + row('moves', 'play', 'All exercises')}
-    <h2>Look and sound</h2><div class="seg">${[['light', 'Light'], ['dark', 'Dark'], ['auto', 'Like the phone']].map(([v, t]) => `<button data-act="theme" data-v="${v}" aria-pressed="${D.set.theme === v}">${t}</button>`).join('')}</div>${sw('big', 'Extra large text', D.set.big)}${D.role === 'do' ? sw('sound', 'Soft tones', D.set.sound) + sw('vw', 'Voice with chair or wall', D.set.voice.w) + sw('vh', 'Voice on the floor or bed', D.set.voice.h) : ''}
+    <h2>Look and sound</h2><div class="seg">${[['light', 'Light'], ['dark', 'Dark'], ['auto', 'Like the phone']].map(([v, t]) => `<button data-act="theme" data-v="${v}" aria-pressed="${D.set.theme === v}">${t}</button>`).join('')}</div>${sw('big', 'Extra large text', D.set.big)}${D.role === 'do' ? sw('sound', 'Soft tones', D.set.sound) + sw('vw', 'Voice with chair or wall', D.set.voice.w) + sw('vh', 'Voice on the floor or bed', D.set.voice.h) + voicePick() : ''}
     <h2>Your entries</h2><p class="small">They stay on this phone${D.share && D.share.on ? ', and the person you chose sees your progress' : ''}. Keep a copy in case you lose it.</p><div class="row two"><button class="quiet" data-act="backup">Save a backup</button><button class="quiet" data-act="restore">Open a backup</button></div>
     ${D.role === 'do' ? `<button class="text" data-act="recheck">Redo the starting check</button><button class="text" data-act="swap" data-v="follow">Follow someone on this phone</button>` : `${D.follow && Sync.ready() ? '<button class="text" data-act="mkcode">Make a new code</button>' : ''}<button class="text" data-act="name">Name who you follow</button><button class="text" data-act="swap" data-v="do">Use this phone to exercise</button>`}<button class="text danger" data-act="erase">Erase everything on this phone</button>
     <p class="small">Steady ${window.APP_CONFIG.version}. ${offlineReady ? 'Saved on this phone: it works with no internet.' : 'Not saved for offline use yet.'} A guide, not a diagnosis.</p></section>`;
@@ -346,6 +364,7 @@
     voice: () => { const p = where(); D.set.voice[p] = !D.set.voice[p]; save(); $('#pvoice').innerHTML = ic(talking() ? 'voice' : 'mute'); $('#pvoice').setAttribute('aria-pressed', talking()); if (talking()) speak('Voice on', true); else try { speechSynthesis.cancel(); } catch (_) { /* no voice */ } },
     score: v => score(+v), del: v => { if (confirm('Delete this session?')) { D.log = D.log.filter(r => r.i !== v); save(); push(); go('progress', true); } },
     theme: v => { D.set.theme = v; save(); go(view, true); }, big: () => { D.set.big = !D.set.big; save(); go(view, true); }, sound: () => { D.set.sound = !D.set.sound; save(); go(view, true); }, vw: () => { D.set.voice.w = !D.set.voice.w; save(); go(view, true); }, vh: () => { D.set.voice.h = !D.set.voice.h; save(); go(view, true); },
+    vname: v => { D.set.vname = v; save(); say('Hello. Breathe in, and slowly out. Well done.', true); go(view, true); },
     backup: async () => { const c = JSON.parse(JSON.stringify(D)); c.share = null; c.cur = null; c.walk.on = c.walk.wait = null; if (c.follow) c.follow = null; if (await give(`steady-backup-${stamp()}.json`, { steady: 'backup', data: c }, 'Steady backup')) { D.backupAt = now(); save(); } },
     restore: () => pick(j => { const d = j && j.steady === 'backup' && Core.upgrade(j.data); if (!d) return toast('That isn\u2019t a Steady backup.'); if (D.log.length && !confirm(`Replace the ${D.log.length} sessions on this phone with the ${d.log.length} in the backup?`)) return; d.share = D.share; d.follow = D.follow; D = d; save(); toast('Backup opened.'); go('home'); }),
     erase: () => { if (confirm('Erase all entries on this phone? This can\u2019t be undone.')) { const s = D.share; D = Core.fresh(); if (s) { D.share = s; Sync.stopSharing(D); } store.removeItem(Core.KEEP); save(); store.removeItem(Core.KEEP); push(); A = null; go('home'); } },
